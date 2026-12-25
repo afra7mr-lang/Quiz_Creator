@@ -330,6 +330,51 @@ input[type=color]{width:52px;height:42px;border:1px solid var(--line);border-rad
   font-size:calc(var(--exam-fs,16.5px) * var(--head-font,1))}
 .sheet:not([data-tpl=yellow]) .head-box{padding-block:max(0px,var(--head-pad-y,0px))}
 .tf-ans-wrap{flex:none;display:flex;justify-content:center;align-items:flex-start}
+/* الدرجة الكلية للاختبار في مربع واضح بالترويسة */
+.total-mark-box{display:inline-block;margin-top:6px;border:1.8px solid var(--main);background:var(--soft2);
+  border-radius:8px;padding:2px 18px;font-weight:800;font-size:1.06em}
+.sheet[data-tpl=yellow] .total-mark-box{border-color:#111;background:#fff9c4;border-radius:0}
+/* جدول صح وخطأ في كل القوالب: عناوين مظللة بلون النموذج (أصفر في الأصفر) */
+.tf-table th{background:var(--tf-head-bg,#eef4f0)}
+.tf-table th,.tf-table td{border-color:var(--tbl-bc,#1a1a1a);padding-inline:var(--tf-cell-px,10px)}
+.mcq-table{width:var(--mcq-table-w,100%);margin-inline:auto}
+/* ---------- صفحة الكليشة ---------- */
+.sheet.cliche-sheet{padding:36px 40px;font-family:var(--exam-font,"Amiri",serif)}
+.clFrame{border:2.4px solid var(--cl-accent,#111);height:100%;padding:24px 26px;display:flex;flex-direction:column;color:#111}
+.clFrame.double{border-width:3.2px;outline:1.2px solid var(--cl-accent,#111);outline-offset:-10px;padding:30px 32px}
+table.cl{width:100%;border-collapse:collapse;font-size:16.5px}
+table.cl td{border:1.6px solid var(--cl-accent,#111);padding:5px 10px;text-align:center;vertical-align:middle;line-height:1.55}
+table.cl td.r{text-align:right}
+table.cl .sh{background:var(--cl-band,#fff);font-weight:700}
+table.cl .b{font-weight:700}
+.clLogo{width:290px;max-width:100%;height:118px;object-fit:contain;display:block;margin:0 auto}
+.clLogo2{width:210px;max-width:100%;height:74px;object-fit:contain;display:block;margin:0 auto}
+.clKing{font-family:"Amiri",serif;font-size:19px;font-weight:700}
+.clBlank{color:#9aa39e;letter-spacing:1px}
+.clSpacer{flex:1}
+.clInstr{margin:0 6px 54px}
+.clInstr h3{margin:0 0 12px;font-size:19px;text-decoration:underline}
+.clInstr ul{margin:0;padding-inline-start:22px;line-height:2.05;font-size:17.5px;font-weight:600}
+.clPhrase{text-align:center;font-size:18px;font-weight:700;margin:64px 0 40px}
+.clPageNum{text-align:left;font-size:14px;color:#555;margin-top:auto}
+.clTitleRow{font-weight:800;font-size:17.5px;padding:9px 10px!important}
+.clVision{font-weight:800;color:#6b7280;font-size:21px;letter-spacing:1px;margin-top:2px}
+.clVision b{color:#0e9a8b}
+/* معاينة مصغّرة لشكل كل نموذج كليشة في التحكم */
+.cl-choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:6px}
+.clMini{display:block;height:200px;border:2px solid #111;background:#fff;margin-bottom:8px;padding:6px;position:relative;overflow:hidden;font-weight:600;color:#111;text-align:right}
+.clMini.double{outline:1.2px solid #111;outline-offset:-5px;padding:10px}
+.clMini table{width:100%;border-collapse:collapse;font-size:7.5px;line-height:1.5;margin-bottom:5px}
+.clMini td{border:1px solid var(--clm-accent,#111);padding:1.5px 3px;text-align:center;vertical-align:middle}
+.clMini td.r{text-align:right}
+.clMini .sh{background:var(--clm-band,#fff);font-weight:800}
+.clMini img{height:25px;max-width:92%;object-fit:contain;display:block;margin:0 auto}
+.clMini .instr{font-size:7.5px;line-height:1.75;margin-top:20px;text-align:right;font-weight:700}
+.clMini .phrase{font-size:8px;text-align:center;margin-top:14px;font-weight:800}
+.clMini .vision{font-size:8.5px;color:#6b7280;font-weight:800;letter-spacing:.5px}
+.clMini .vision b{color:#0e9a8b}
+.clMini .noneBox{height:100%;border:2px dashed #b9c4bf;border-radius:8px;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;color:#77827a;font-weight:800;font-size:13px}
+@media(max-width:560px){.cl-choice{grid-template-columns:1fr}.clMini{height:238px}.clMini table{font-size:8.5px}}
 .preset-row .btn{flex:1;padding:10px 6px}
 
 @media (max-width:1020px){
@@ -444,6 +489,10 @@ if(window.matchMedia && window.matchMedia("(max-width:1020px)").matches) window.
       <div class="range-row"><input type="range" id="tfRowPadY" aria-label="ارتفاع صفوف جدول صح وخطأ" min="0" max="16" step="0.5" value="3"><output id="tfRowPadYOut"></output></div>
       <label class="fl">عرض عمود الإجابة في الجدول</label>
       <div class="range-row"><input type="range" id="tfAnsW" aria-label="عرض عمود الإجابة في جدول صح وخطأ" min="56" max="170" step="2" value="86"><output id="tfAnsWOut"></output></div>
+      <label class="fl">المسافة الأفقية داخل خلايا جدول صح وخطأ (يمين ويسار النص)</label>
+      <div class="range-row"><input type="range" id="tfCellPadX" aria-label="المسافة الأفقية داخل خلايا جدول صح وخطأ" min="0" max="32" step="1" value="10"><output id="tfCellPadXOut"></output></div>
+      <label class="fl">عرض عمود الرقم (م) في جدول صح وخطأ</label>
+      <div class="range-row"><input type="range" id="tfNumW" aria-label="عرض عمود الرقم في جدول صح وخطأ" min="34" max="96" step="2" value="46"><output id="tfNumWOut"></output></div>
       <label class="fl">حجم مربع الإجابة اللي تكتب فيه الطالبة ✓ أو ✗</label>
       <div class="range-row"><input type="range" id="tfBoxSize" aria-label="حجم مربع الإجابة في جدول صح وخطأ" min="20" max="56" step="1" value="30"><output id="tfBoxSizeOut"></output></div>
       <p class="hint">إذا الجدول عريض وكبير، صغّري عرضه وعرض عمود الإجابة وحجم المربع، وبيصغر معك على طول.</p>
@@ -538,8 +587,14 @@ if(window.matchMedia && window.matchMedia("(max-width:1020px)").matches) window.
       <div class="range-row"><input type="range" id="cellPadY" aria-label="حشوة خلايا الخيارات" min="0" max="24" step="0.5" value="2"><output id="cellPadYOut"></output></div>
       <label class="fl">حشوة صف السؤال في الجدول (ارتفاعه)</label>
       <div class="range-row"><input type="range" id="qRowPadY" aria-label="حشوة صف السؤال في الجدول" min="0" max="24" step="0.5" value="2"><output id="qRowPadYOut"></output></div>
-      <label class="fl">حشوة الجدول من اليمين واليسار</label>
-      <div class="range-row"><input type="range" id="cellPadX" aria-label="حشوة الجدول من اليمين واليسار" min="2" max="28" step="1" value="10"><output id="cellPadXOut"></output></div>
+      <p class="ctl-sub">مسافات الجدول الأفقية</p>
+      <label class="fl">عرض جدول الاختيارات (يضيّق الجدول أو يوسّعه في الصفحة)</label>
+      <div class="range-row"><input type="range" id="mcqTableW" aria-label="عرض جدول الاختيارات" min="55" max="100" step="1" value="100"><output id="mcqTableWOut"></output></div>
+      <label class="fl">المسافة الأفقية بين أعمدة الجدول</label>
+      <div class="range-row"><input type="range" id="tblGapX" aria-label="المسافة الأفقية بين أعمدة الجدول" min="0" max="18" step="1" value="0"><output id="tblGapXOut"></output></div>
+      <label class="fl">المسافة الأفقية داخل خلايا الجدول (يمين ويسار النص)</label>
+      <div class="range-row"><input type="range" id="cellPadX" aria-label="المسافة الأفقية داخل خلايا الجدول" min="0" max="36" step="1" value="10"><output id="cellPadXOut"></output></div>
+      <p class="hint">هذه المسافات الأفقية تنطبق على جدول الاختيارات وجدول صح وخطأ معًا، وعرض جدول صح وخطأ وعمود إجابته ورقمه من قسم «أحجام الخطوط والمربعات».</p>
       <label class="fl">تباعد أسطر جدول الاختيارات</label>
       <div class="range-row"><input type="range" id="mcqLH" aria-label="تباعد أسطر جدول الاختيارات" min="1.05" max="2.2" step="0.05" value="1.42"><output id="mcqLHOut"></output></div>
       <label class="fl">سماكة حدود الجدول</label>
@@ -567,18 +622,39 @@ if(window.matchMedia && window.matchMedia("(max-width:1020px)").matches) window.
       <p class="hint">كل كتابة قابلة للتعديل، وأي خانة تقدرين تخفينها من علامة الصح — ما فيه شيء إلزامي.</p>
       <div id="headerControls"></div>
       <div class="hfield">
-        <label class="check"><input type="checkbox" id="logoShow" checked> إظهار الشعار</label>
+        <label class="check"><input type="checkbox" id="logoShow" checked> إظهار الشعار في الترويسة</label>
+        <p class="hint" id="logoHint" style="margin-top:0">شعار وزارة التعليم هو الشعار التلقائي في الترويسة وفي صفحة الكليشة، وتقدرين تحذفينه أو تستبدلينه بصورة من عندك.</p>
         <div id="logoPreview"></div>
         <div class="row">
           <label class="btn" style="cursor:pointer">استبدال الشعار بصورة
             <input type="file" id="logoFile" accept="image/*" hidden>
           </label>
           <button type="button" class="btn danger" id="logoDelete">حذف الشعار</button>
+          <button type="button" class="btn" id="logoMinistry" hidden>إعادة شعار وزارة التعليم</button>
         </div>
         <label class="fl">حجم الشعار المضاف</label>
         <div class="range-row"><input type="range" id="logoSize2" aria-label="حجم الشعار المضاف" min="44" max="170" step="2" value="92"><output id="logoSize2Out"></output></div>
         <p class="hint">حرّكي الشريط وبيكبر الشعار ويصغر هنا وفي الورقة فورًا. وحجم المربع العلوي وارتفاعه ونزوله من قسم «أحجام الخطوط والمربعات» أعلى التحكم.</p>
       </div>
+    </details>
+
+    <details class="block" open>
+      <summary>صفحة الكليشة</summary>
+      <p class="hint">صفحة كليشة كاملة تصير هي الصفحة الأولى إذا فعّلتِها، وإذا ألغيتِها ما تُضاف للاختبار ولا للحفظ. اختاري النموذج بعد رؤية شكله، وكل بياناته قابلة للتعديل من الخانات تحت، واللي تتركينه فارغًا يظهر بنقاط تكتب فيها الطالبة أو تُعبّأ يدويًا.</p>
+      <label class="check"><input type="checkbox" id="clicheOn" checked> تفعيل صفحة الكليشة كصفحة أولى</label>
+      <div class="cl-choice" id="clicheGrid"></div>
+      <div id="clicheColors">
+        <div class="color-custom">
+          <input type="color" id="clicheBand" value="#ffffff" aria-label="لون خلفية جداول الكليشة">
+          <span style="font-size:14px;font-weight:600">لون خلفية جداول الكليشة وعناوينها</span>
+        </div>
+        <div class="color-custom">
+          <input type="color" id="clicheAccent" value="#111111" aria-label="لون إطار الكليشة وخطوطها">
+          <span style="font-size:14px;font-weight:600">لون إطار الكليشة وخطوطها</span>
+        </div>
+        <div class="preset-row"><button type="button" class="btn" id="clicheColorReset">إرجاع ألوان النموذج الأصلية</button></div>
+      </div>
+      <div id="clicheFields"></div>
     </details>
 
     <details class="block">
@@ -698,7 +774,15 @@ var state = {
   titleFont:100, titlePadY:4,
   headFont:100, headWidth:100, headPadY:0, headOffset:0,
   tfTableW:100, tfRowPadY:3, tfAnsW:86, tfBoxSize:30,
-  logo:null, logoShow:true, logoSize:92,
+  /* مسافات الجدول الأفقية: عرض جدول الاختيارات، والمسافة بين الأعمدة، وداخل الخلايا */
+  mcqTableW:100, tblGapX:0, tfCellPadX:10, tfNumW:46,
+  logo:null, logoShow:true, logoOff:false, logoSize:92,
+  /* صفحة الكليشة: تفعيلها وإلغاؤها، ونموذجها وألوانها، وكل بياناتها قابلة للتعديل */
+  clicheOn:true, clicheModel:"m1", clicheColor:null, clicheAccent:null,
+  cliche:{school:"",subject:"",className:"",time:"",term:"",round:"",region:"",year:"",
+          examTitle:"",day:"",date:"",total:"",
+          phrase:"استعيني بالمولى وتوكلي عليه ثم أجيبي عن الأسئلة التالية",
+          instructions:"الكتابة بالقلم الأزرق فقط وعدم استخدام الطامس.\nكتابة المعلومات الشخصية قبل البدء في حل الأسئلة.\nاختيار إجابة واحدة فقط لكل سؤال وعند اختيار إجابتين سوف تلغى الدرجة.\nقبل تسليم ورقة الاختبار التأكد من صحة واكتمال جميع الاجابات.\nقبل الخروج من اللجنة التأكد من التوقيع في كشف تسليم ورقة الاختبار."},
   fields:{
     basmala:{label:"البسملة", text:"بسم الله الرحمن الرحيم", show:true},
     kingdom:{label:"المملكة", text:"المملكة العربية السعودية", show:true},
@@ -707,7 +791,7 @@ var state = {
     school:{label:"المدرسة", text:"مدرسة البندري بنت عبدالعزيز", show:true},
     examTitle:{label:"عنوان الاختبار", text:"اختبار الفترة الأولى", show:true},
     subject:{label:"المادة", text:"المادة: الفيزياء", show:true},
-    total:{label:"الدرجة الكلية", text:"الدرجة الكلية: ٢٠", show:true},
+    total:{label:"الدرجة الكلية للاختبار (في مربع بالترويسة)", text:"الدرجة الكلية: ٢٠", show:true},
     student:{label:"اسم الطالبة", text:"اسم الطالبة: ..............................", show:true},
     className:{label:"الصف", text:"الصف: ................", show:true},
     date:{label:"التاريخ", text:"التاريخ: ...... / ...... / ............", show:true},
@@ -722,6 +806,219 @@ var state = {
   parts: PART_DEFS.map(makePart)
 };
 
+/* شعار وزارة التعليم مضمّن داخل الصفحة نفسها: هو الشعار التلقائي في الترويسة
+   وفي صفحة الكليشة دون ملف خارجي، ويمكن حذفه أو استبداله من التحكم. */
+var MINISTRY_LOGO="data:image/png;base64,"
+  +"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";
+function effectiveLogo(){ return state.logoOff ? null : (state.logo || MINISTRY_LOGO); }
+function clicheVisible(){ return state.clicheOn && ["m1","m2","m3"].indexOf(state.clicheModel)>=0; }
+function clicheColors(){ return {band:state.clicheColor||(state.clicheModel==="m2"?"#dbe5f1":state.clicheModel==="m3"?"#e7e7e7":"#ffffff"), accent:state.clicheAccent||"#111111"}; }
+/* الدرجة الكلية داخل الكليشة: من خانة الكليشة إن كُتبت، وإلا من درجة الترويسة */
+function clicheTotal(){ var t=String(state.cliche.total||"").trim(); if(t) return t;
+  var m=String(state.fields.total.text||"").match(/[0-9٠-٩]+/); return m?m[0]:""; }
 var $ = function(id){ return document.getElementById(id); };
 var pagesEl = $("pages"), scaler = $("scaler"), sheetWrap = $("sheetWrap");
 var PAGE_W = 794, PAGE_H = 1123; /* A4 عمودي عند ٩٦ نقطة في البوصة */
@@ -792,7 +1089,7 @@ function questionHTML(q,idx,part){
     var hasImgs = q.imgs && q.imgs.length>0;
     var imgCols = (hasImgs && cols>1) ? (cols>=4?2:1) : 0;
     var qPad = effQRowPad(q);
-    h += '<table class="mcq-table"><tr><td class="mcq-q" colspan="'+(cols-imgCols)+'"'
+    h += '<table class="mcq-table"'+(state.tblGapX>0?' style="border-collapse:separate;border-spacing:'+state.tblGapX+'px 0"':"")+'><tr><td class="mcq-q" colspan="'+(cols-imgCols)+'"'
        + ' style="padding-top:'+qPad+'px;padding-bottom:'+qPad+'px">'
        + '<div class="q-line" style="font-size:'+qFs+'"><span class="q-num">'+ar(idx+1)+' /</span>'
        + '<span class="q-text">'+nl(q.text)+'</span>'
@@ -954,15 +1251,22 @@ function renderPreview(){
   pagesEl.style.setProperty("--head-font", state.headFont/100);
   pagesEl.style.setProperty("--tf-row-py", state.tfRowPadY+"px");
   pagesEl.style.setProperty("--tf-ans-w", state.tfAnsW+"px");
+  pagesEl.style.setProperty("--tf-cell-px", state.tfCellPadX+"px");
+  pagesEl.style.setProperty("--tf-head-bg", state.tpl==="yellow" ? "#fff9c4" : mixWhite(state.color,0.12));
+  pagesEl.style.setProperty("--mcq-table-w", state.mcqTableW+"%");
+  var cc0=clicheColors();
+  pagesEl.style.setProperty("--cl-band", cc0.band);
+  pagesEl.style.setProperty("--cl-accent", cc0.accent);
   var f = state.fields, blocks = [];
   var isYellow = state.tpl==="yellow";
   var hh = '<div class="head-box">';
   if(!isYellow) hh += fieldHTML("basmala","basmala");
   var logoHTML = "";
-  if(state.logoShow){
-    logoHTML = state.logo
-      ? '<div class="logo-box"><img src="'+state.logo+'" alt="" style="width:'+state.logoSize+'px;height:'+state.logoSize+'px"></div>'
-      : '<div class="logo-box">'+emblemSVG(state.logoSize, state.tpl==="ministry" ? "#0d5c3f" : (isYellow ? "#14707e" : state.color))+'</div>';
+  var effLogo = effectiveLogo();
+  if(state.logoShow && effLogo){
+    /* شعار وزارة التعليم هو التلقائي، أو الشعار البديل المرفوع — والحجم من منزلق الشعار */
+    var lw = state.logo ? state.logoSize : Math.round(state.logoSize*1.55);
+    logoHTML = '<div class="logo-box"><img src="'+effLogo+'" alt="شعار وزارة التعليم" style="width:'+lw+'px;max-width:100%;height:auto;max-height:'+Math.round(state.logoSize*1.25)+'px"></div>';
   }
   var studentBits = ["student","className","date"].filter(function(k){return f[k].show && f[k].text.trim();});
   var studentHTML = studentBits.length
@@ -972,7 +1276,7 @@ function renderPreview(){
   if(extraBits.length)
     studentHTML += '<div class="'+(isYellow?"y-student":"student-row")+'">'+extraBits.map(function(k){return '<span>'+nl(f[k].text)+'</span>';}).join("")+'</div>';
   if(isYellow) hh += '<div class="y-header">';
-  hh += '<div class="exam-header'+(state.logoShow?"":" no-logo")+'">';
+  hh += '<div class="exam-header'+(logoHTML?"":" no-logo")+'">';
   hh += '<div class="hcol">'+fieldHTML("kingdom","l1")+fieldHTML("ministry")+fieldHTML("admin")+fieldHTML("school")+'</div>';
   if(isYellow){
     /* البسملة في الوسط فوق الشعار، مثل الملف */
@@ -980,7 +1284,9 @@ function renderPreview(){
   } else {
     hh += logoHTML;
   }
-  hh += '<div class="hcol">'+fieldHTML("examTitle","l1")+fieldHTML("subject")+fieldHTML("total")+'</div>';
+  hh += '<div class="hcol">'+fieldHTML("examTitle","l1")+fieldHTML("subject")
+      + (f.total.show && f.total.text.trim() ? '<div><span class="total-mark-box">'+nl(f.total.text)+'</span></div>' : "")
+      + '</div>';
   hh += '</div>';
   hh += studentHTML;
   if(isYellow) hh += '</div>';
@@ -1007,18 +1313,20 @@ function renderPreview(){
     blocks.push({html:'<div class="sec-head-block">'+headHtml+'</div>', keepWithNext:true});
     if(part.inst && part.inst.trim())
       blocks.push({html:'<div class="sec-inst">'+nl(part.inst)+'</div>', keepWithNext:true});
-    if(isYellow && part.type==="tf" && part.questions.length){
-      /* جدول صح وخطأ مثل الملف: م / العبارة / الإجابة بعناوين صفراء، وكل عبارة في سطر واحد
-         مضغوط وفي خلية الإجابة مربع فارغ وحده دون أقواس تكتب فيه الطالبة ✓ أو ✗.
+    if(part.type==="tf" && part.questions.length){
+      /* جدول صح وخطأ في كل القوالب: م / العبارة / الإجابة بعناوين مظللة بلون النموذج
+         (أصفر في النموذج الأصفر)، وكل عبارة في سطر واحد مضغوط وفي خلية الإجابة مربع
+         فارغ وحده دون أقواس تكتب فيه الطالبة ✓ أو ✗.
          كل صف جدول مستقل بنفس الأعمدة حتى ينقسم الجدول بين الصفحات عند الحاجة */
       var tfFont = 'calc(var(--exam-fs,16.5px) * '+partScale(part)+')';
-      var tfCols = '<colgroup><col style="width:46px"><col><col style="width:'+state.tfAnsW+'px"></colgroup>';
-      var tfHead = '<table class="tf-table" style="margin-top:'+state.headGap+'px;width:'+state.tfTableW+'%;font-size:'+tfFont+'">'
+      var tfCols = '<colgroup><col style="width:'+state.tfNumW+'px"><col><col style="width:'+state.tfAnsW+'px"></colgroup>';
+      var tfGapStyle = state.tblGapX>0 ? ';border-collapse:separate;border-spacing:'+state.tblGapX+'px 0' : "";
+      var tfHead = '<table class="tf-table" style="margin-top:'+state.headGap+'px;width:'+state.tfTableW+'%;font-size:'+tfFont+tfGapStyle+'">'
          + tfCols + '<tr><th class="tf-num">م</th><th>العبارة</th><th class="tf-ans">الإجابة</th></tr></table>';
       blocks.push({html:tfHead, keepWithNext:true, tfGroup:part.id});
       part.questions.forEach(function(q,i){
         var bs = tfBoxPx(q);
-        var row = '<table class="tf-table tf-row-table" style="width:'+state.tfTableW+'%;font-size:'+tfFont+'">'
+        var row = '<table class="tf-table tf-row-table" style="width:'+state.tfTableW+'%;font-size:'+tfFont+tfGapStyle+'">'
            + tfCols + '<tr><td class="tf-num">'+ar(i+1)+'</td>'
            + '<td style="font-size:calc(var(--exam-fs,16.5px) * '+(((q.qFont||100)/100)*partScale(part))+')">'
            + '<span class="q-text tf-one-line">'+esc(q.text.replace(/\s*\n\s*/g," "))
@@ -1036,7 +1344,208 @@ function renderPreview(){
   if(f.teacher.show && f.teacher.text.trim())
     blocks.push({html:'<div class="exam-footer"><span>'+nl(f.teacher.text)+'</span></div>'});
   paginate(blocks);
+  if(clicheVisible()){
+    /* صفحة الكليشة صفحة أولى كاملة قبل صفحات الأسئلة */
+    var clLabel=document.createElement("div"); clLabel.className="page-label";
+    var clSheet=document.createElement("div"); clSheet.className="sheet cliche-sheet"; clSheet.dataset.tpl="cliche";
+    clSheet.innerHTML=clichePageHTML();
+    pagesEl.insertBefore(clSheet, pagesEl.firstChild);
+    pagesEl.insertBefore(clLabel, clSheet);
+    var labels=pagesEl.querySelectorAll(".page-label");
+    labels.forEach(function(label,i){
+      label.textContent="الصفحة "+ar(i+1)+" من "+ar(labels.length)+(i===0?" — صفحة الكليشة":" — A4 عمودي");
+    });
+  }
   requestAnimationFrame(fitPreview);
+}
+
+/* ---------------- صفحة الكليشة: النماذج الثلاثة ---------------- */
+function clVal(v,dots){
+  v=String(v||"").trim();
+  return v?esc(v):'<span class="clBlank">'+(dots||"....................")+'</span>';
+}
+function clichePageHTML(){
+  var c=state.cliche, logo=effectiveLogo(), total=clicheTotal(), inner="";
+  var logoImg=function(cls,style){ return logo?'<img class="'+cls+'"'+(style?' style="'+style+'"':"")+' src="'+logo+'" alt="شعار وزارة التعليم">':""; };
+  if(state.clicheModel==="m1"){
+    var instr=String(c.instructions||"").split("\n").map(function(x){return x.trim();}).filter(Boolean);
+    inner='<div class="clFrame">'
+    +'<table class="cl"><colgroup><col style="width:27%"><col style="width:46%"><col style="width:27%"></colgroup>'
+    +'<tr><td class="clKing">المملكة العربية السعودية</td>'
+    +  '<td rowspan="5">'+logoImg("clLogo")+'</td>'
+    +  '<td class="r">المادة / '+clVal(c.subject,"................")+'</td></tr>'
+    +'<tr><td>وزارة التعليم</td><td class="r">الصف / '+clVal(c.className,"................")+'</td></tr>'
+    +'<tr><td>إدارة التعليم بمنطقة '+clVal(c.region,"............")+'</td><td class="r">الزمن / '+clVal(c.time,"................")+'</td></tr>'
+    +'<tr><td>'+clVal(c.school,"........................")+'</td><td class="r">الفصل الدراسي / '+clVal(c.term,"............")+'</td></tr>'
+    +'<tr><td>العام الدراسي / '+clVal(c.year,"............")+'</td><td class="r">الدور / '+clVal(c.round,"................")+'</td></tr>'
+    +'</table>'
+    +'<table class="cl"><colgroup><col style="width:24%"><col style="width:11%"><col style="width:19%"><col style="width:12%"><col style="width:17%"><col style="width:17%"></colgroup>'
+    +'<tr class="b"><td class="sh">السؤال</td><td class="sh">الدرجة</td><td class="sh">روجعت وبقيت</td><td class="sh"></td><td class="sh">اسم المصحح</td><td class="sh">توقيعه</td></tr>'
+    +'<tr style="height:36px"><td>الأول</td><td></td><td></td><td></td><td></td><td></td></tr>'
+    +'<tr style="height:36px"><td>الثاني</td><td></td><td>روجعت وزيدت</td><td></td><td>اسم المراجع</td><td>توقيعه</td></tr>'
+    +'<tr style="height:36px"><td>الثالث</td><td></td><td></td><td></td><td></td><td></td></tr>'
+    +'<tr style="height:36px"><td>مجموع درجات الطالب</td><td></td><td>روجعت ونقصت</td><td></td><td>اسم المراجع</td><td>توقيعه</td></tr>'
+    +'<tr style="height:36px"><td>المجموع الكلي للدرجات</td><td class="b">'+clVal(total,"........")+'</td><td></td><td></td><td></td><td></td></tr>'
+    +'<tr style="height:38px"><td colspan="6" class="b">مجموع درجات الطالب كتابة</td></tr>'
+    +'<tr style="height:40px"><td class="sh b">اسم الطالب</td><td colspan="3"></td><td class="sh b">رقم الجلوس</td><td></td></tr>'
+    +'</table>'
+    +'<div class="clSpacer"></div>'
+    +(instr.length?'<div class="clInstr"><h3>تعليمات الاختبار:</h3><ul>'
+      +instr.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul></div>':"")
+    +'<div class="clPageNum">١</div></div>';
+  }else if(state.clicheModel==="m2"){
+    inner='<div class="clFrame double">'
+    +'<table class="cl"><colgroup><col style="width:13%"><col style="width:23%"><col style="width:34%"><col style="width:30%"></colgroup>'
+    +'<tr><td class="sh">المدرسة</td><td>'+clVal(c.school,"....................")+'</td>'
+    +  '<td rowspan="3" class="b" style="font-size:18px;line-height:1.9">المملكة العربية السعودية وزارة التعليم<br>إدارة التعليم بمنطقة '+clVal(c.region,"............")+'</td>'
+    +  '<td>'+logoImg("clLogo2")+'</td></tr>'
+    +'<tr><td class="sh">المادة</td><td>'+clVal(c.subject,"....................")+'</td>'
+    +  '<td style="padding:0"><table class="cl" style="border:none"><tr><td class="sh" style="border:none;border-inline-end:1.6px solid var(--cl-accent,#111);width:42%">الزمن</td><td style="border:none">'+clVal(c.time,"............")+'</td></tr></table></td></tr>'
+    +'<tr><td class="sh">الصف</td><td>'+clVal(c.className,"....................")+'</td><td></td></tr>'
+    +'<tr><td colspan="4" class="clTitleRow">'+clVal(c.examTitle,"........................................................................................................")+'</td></tr>'
+    +'</table>'
+    +'<div style="height:64px"></div>'
+    +'<table class="cl"><colgroup><col style="width:16%"><col style="width:34%"><col style="width:12%"><col style="width:14%"><col style="width:12%"><col style="width:12%"></colgroup>'
+    +'<tr style="height:42px"><td class="sh">اسم الطالبة</td><td></td><td class="sh">الصف</td><td></td><td class="sh">الشعبة</td><td></td></tr>'
+    +'</table>'
+    +'<div style="height:52px"></div>'
+    +'<table class="cl"><colgroup><col style="width:16%"><col style="width:16%"><col style="width:18%"><col style="width:17%"><col style="width:17%"><col style="width:16%"></colgroup>'
+    +'<tr class="b" style="height:56px"><td class="sh">السؤال</td><td class="sh">الدرجة رقمًا</td><td class="sh">الدرجة كتابةً</td><td class="sh">المصححة</td><td class="sh">المراجعة</td><td class="sh">المدققة</td></tr>'
+    +'<tr style="height:76px"><td class="sh b">السؤال (١)</td><td></td><td></td><td rowspan="5"></td><td rowspan="5"></td><td rowspan="5"></td></tr>'
+    +'<tr style="height:76px"><td class="sh b">السؤال (٢)</td><td></td><td></td></tr>'
+    +'<tr style="height:76px"><td class="sh b">السؤال (٣)</td><td></td><td></td></tr>'
+    +'<tr style="height:76px"><td class="sh b" rowspan="2">المجموع</td><td></td><td rowspan="2"></td></tr>'
+    +'<tr style="height:64px"><td class="b">'+clVal(total,"........")+'</td></tr>'
+    +'</table>'
+    +(String(c.phrase||"").trim()?'<div class="clPhrase">'+esc(c.phrase)+'</div>':"")
+    +'<div class="clPageNum">١</div></div>';
+  }else{
+    inner='<div class="clFrame double">'
+    +'<table class="cl"><colgroup><col style="width:34%"><col style="width:32%"><col style="width:34%"></colgroup>'
+    +'<tr><td style="line-height:1.95"><div class="b">المملكة العربية السعودية</div><div>وزارة التعليم</div>'
+    +  '<div>إدارة التعليم بمنطقة '+clVal(c.region,"............")+'</div><div>'+clVal(c.school,"........................")+'</div></td>'
+    +  '<td>'+logoImg("clLogo2","height:86px")+'<div class="clVision">رؤية <b>VISION</b> 2030</div></td>'
+    +  '<td class="r" style="line-height:1.95"><div>اليوم: '+clVal(c.day,"................")+'</div>'
+    +  '<div>التاريخ: '+clVal(c.date,"................")+'</div>'
+    +  '<div>المادة: '+clVal(c.subject,"................")+'</div>'
+    +  '<div>الصف: '+clVal(c.className,"................")+'</div>'
+    +  '<div>الزمن: '+clVal(c.time,"................")+'</div></td></tr>'
+    +'</table>'
+    +'<div style="height:44px"></div>'
+    +'<div style="display:flex;gap:14px;align-items:flex-end">'
+    +  '<table class="cl" style="flex:1"><tr><td class="sh clTitleRow">'+clVal(c.examTitle,"................................................................................................")+'</td></tr></table>'
+    +  '<table class="cl" style="width:74px;flex:0 0 74px"><tr style="height:30px"><td class="b">'+clVal(total,"")+'</td></tr><tr style="height:30px"><td></td></tr></table>'
+    +'</div>'
+    +'<table class="cl"><colgroup><col style="width:18%"><col style="width:82%"></colgroup>'
+    +'<tr style="height:40px"><td class="sh b">اسم الطالبة</td><td></td></tr>'
+    +'<tr style="height:40px"><td class="sh b">الصف</td><td></td></tr>'
+    +'<tr style="height:40px"><td class="sh b">رقم الجلوس</td><td>( &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; )</td></tr>'
+    +'</table>'
+    +'<div style="height:30px"></div>'
+    +'<table class="cl"><colgroup><col style="width:15%"><col style="width:10%"><col style="width:13%"><col style="width:15%"><col style="width:16%"><col style="width:16%"><col style="width:15%"></colgroup>'
+    +'<tr class="b" style="height:52px"><td class="sh">رقم السؤال</td><td class="sh">الدرجة</td><td class="sh">الدرجة المستحقة</td><td class="sh">الدرجة كتابة</td><td class="sh">اسم المصححة</td><td class="sh">اسم المراجعة</td><td class="sh">اسم المدققة</td></tr>'
+    +'<tr style="height:108px"><td class="sh b">السؤال الأول</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>'
+    +'<tr style="height:108px"><td class="sh b">السؤال الثاني</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>'
+    +'<tr style="height:108px"><td class="sh b">السؤال الثالث</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>'
+    +'<tr style="height:52px"><td class="sh b">المجموع الكلي</td><td class="b">'+clVal(total,"........")+'</td><td colspan="5"></td></tr>'
+    +'</table>'
+    +'<div class="clSpacer"></div><div class="clPageNum">١</div></div>';
+  }
+  return inner;
+}
+function clMiniHtml(model){
+  var band=(state.clicheModel===model&&state.clicheColor)?state.clicheColor:(model==="m2"?"#dbe5f1":model==="m3"?"#e7e7e7":"#ffffff");
+  var accent=(state.clicheModel===model&&state.clicheAccent)?state.clicheAccent:"#111111";
+  var logo=effectiveLogo();
+  var logoImg=logo?'<img src="'+logo+'" alt="">':"";
+  var inner="";
+  if(model==="none"){
+    inner='<span class="noneBox"><span style="font-size:26px">✕</span>بدون صفحة كليشة</span>';
+  }else if(model==="m1"){
+    inner='<table><tr><td>المملكة العربية السعودية</td><td rowspan="3" style="width:38%">'+logoImg+'</td><td class="r">المادة / ............</td></tr>'
+      +'<tr><td>وزارة التعليم</td><td class="r">الصف / ............</td></tr>'
+      +'<tr><td>إدارة التعليم بمنطقة ......</td><td class="r">الزمن / ............</td></tr></table>'
+      +'<table><tr><td class="sh">السؤال</td><td class="sh">الدرجة</td><td class="sh">روجعت وبقيت</td><td class="sh">اسم المصحح</td><td class="sh">توقيعه</td></tr>'
+      +'<tr style="height:15px"><td>الأول</td><td></td><td></td><td></td><td></td></tr>'
+      +'<tr style="height:15px"><td>الثاني</td><td></td><td>روجعت وزيدت</td><td>اسم المراجع</td><td>توقيعه</td></tr>'
+      +'<tr style="height:15px"><td>المجموع الكلي للدرجات</td><td></td><td></td><td></td><td></td></tr>'
+      +'<tr style="height:16px"><td class="sh">اسم الطالب</td><td colspan="2"></td><td class="sh">رقم الجلوس</td><td></td></tr></table>'
+      +'<div class="instr">تعليمات الاختبار:<br>• الكتابة بالقلم الأزرق فقط وعدم استخدام الطامس.<br>• اختيار إجابة واحدة فقط لكل سؤال…</div>';
+  }else if(model==="m2"){
+    inner='<table><tr><td class="sh">المدرسة</td><td>................</td><td rowspan="3" style="width:34%"><b>المملكة العربية السعودية<br>وزارة التعليم</b><br>إدارة التعليم بمنطقة ......</td><td style="width:26%">'+logoImg+'</td></tr>'
+      +'<tr><td class="sh">المادة</td><td>................</td><td class="sh">الزمن</td></tr>'
+      +'<tr><td class="sh">الصف</td><td>................</td><td></td></tr>'
+      +'<tr><td colspan="4"><b>أسئلة الاختبار النهائي لمقرر … لعام … (الدور الأول)</b></td></tr></table>'
+      +'<table><tr style="height:17px"><td class="sh">اسم الطالبة</td><td style="width:34%"></td><td class="sh">الصف</td><td></td><td class="sh">الشعبة</td><td></td></tr></table>'
+      +'<table><tr><td class="sh">السؤال</td><td class="sh">الدرجة رقمًا</td><td class="sh">الدرجة كتابةً</td><td class="sh">المصححة</td><td class="sh">المراجعة</td><td class="sh">المدققة</td></tr>'
+      +'<tr style="height:24px"><td class="sh">السؤال (١)</td><td></td><td></td><td rowspan="3"></td><td rowspan="3"></td><td rowspan="3"></td></tr>'
+      +'<tr style="height:24px"><td class="sh">السؤال (٢)</td><td></td><td></td></tr>'
+      +'<tr style="height:24px"><td class="sh">المجموع</td><td></td><td></td></tr></table>'
+      +'<div class="phrase">استعيني بالمولى وتوكلي عليه ثم أجيبي عن الأسئلة التالية</div>';
+  }else{
+    inner='<table><tr><td style="width:33%"><b>المملكة العربية السعودية</b><br>وزارة التعليم<br>إدارة التعليم بمنطقة ......<br>........................</td>'
+      +'<td>'+logoImg+'<div class="vision">رؤية <b>VISION</b> 2030</div></td>'
+      +'<td class="r" style="width:33%">اليوم: ................<br>التاريخ: ................<br>المادة: ................<br>الصف: ................<br>الزمن: ................</td></tr></table>'
+      +'<table><tr><td class="sh" style="width:86%"><b>اختبار الفصل الدراسي … لمادة … للعام الدراسي …</b></td><td></td></tr></table>'
+      +'<table><tr style="height:15px"><td class="sh" style="width:20%">اسم الطالبة</td><td></td></tr>'
+      +'<tr style="height:15px"><td class="sh">رقم الجلوس</td><td>( &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; )</td></tr></table>'
+      +'<table><tr><td class="sh">رقم السؤال</td><td class="sh">الدرجة</td><td class="sh">الدرجة المستحقة</td><td class="sh">الدرجة كتابة</td><td class="sh">اسم المصححة</td><td class="sh">اسم المراجعة</td><td class="sh">اسم المدققة</td></tr>'
+      +'<tr style="height:26px"><td class="sh">السؤال الأول</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>'
+      +'<tr style="height:26px"><td class="sh">السؤال الثاني</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>'
+      +'<tr style="height:18px"><td class="sh">المجموع الكلي</td><td></td><td colspan="5"></td></tr></table>';
+  }
+  return '<span class="clMini'+(model==="m2"||model==="m3"?" double":"")+'" data-clmini="'+model
+    +'" style="--clm-band:'+band+';--clm-accent:'+accent+';border-color:'+accent+'">'+inner+'</span>';
+}
+var CLICHE_MODELS=[
+  {id:"m1",name:"النموذج الأول",desc:"جدول درجات وتعليمات الاختبار"},
+  {id:"m2",name:"النموذج الثاني",desc:"جدول درجات ملوّن وسطر عنوان"},
+  {id:"m3",name:"النموذج الثالث",desc:"شعار الوزارة ورؤية 2030 وجدول درجات"},
+  {id:"none",name:"إلغاء الكليشة",desc:"لا تُضاف للاختبار أبدًا"}
+];
+function renderClicheControls(){
+  $("clicheOn").checked=state.clicheOn && state.clicheModel!=="none";
+  $("clicheGrid").innerHTML=CLICHE_MODELS.map(function(m){
+    var on=state.clicheModel===m.id && (m.id==="none" ? !state.clicheOn : state.clicheOn);
+    return '<button type="button" class="tpl'+(on?" on":"")+'" data-cl="'+m.id+'" aria-pressed="'+on+'">'
+      +clMiniHtml(m.id)+'<div class="name">'+m.name+'</div><div class="desc">'+m.desc+'</div></button>';
+  }).join("");
+  var cc=clicheColors();
+  $("clicheBand").value=cc.band; $("clicheAccent").value=cc.accent;
+  $("clicheColors").style.display=(state.clicheOn&&state.clicheModel!=="none")?"":"none";
+  var c=state.cliche;
+  function fld(key,label,ph){
+    return '<div><label class="fl" for="cl-'+key+'">'+label+'</label>'
+      +'<input type="text" id="cl-'+key+'" data-clfield="'+key+'" value="'+esc(c[key]||"")+'" placeholder="'+esc(ph||"")+'"></div>';
+  }
+  var h="";
+  if(state.clicheModel!=="none"){
+    h+='<p class="ctl-sub">بيانات الكليشة — كلها قابلة للتعديل</p>';
+    if(state.clicheModel==="m1"){
+      h+='<div class="row">'+fld("region","إدارة التعليم بمنطقة","اسم المنطقة")+fld("school","اسم المدرسة","اسم المدرسة")+'</div>'
+        +'<div class="row">'+fld("subject","المادة","المادة")+fld("className","الصف","الصف")+'</div>'
+        +'<div class="row">'+fld("time","الزمن","مثال: حصة دراسية")+fld("term","الفصل الدراسي","مثال: الثاني")+'</div>'
+        +'<div class="row">'+fld("round","الدور","مثال: الأول")+fld("year","العام الدراسي","مثال: ١٤٤٨هـ")+'</div>'
+        +fld("total","الدرجة الكلية في الكليشة","تُؤخذ من درجة الترويسة إن تركتها فارغة")
+        +'<label class="fl" for="cl-instructions">تعليمات الاختبار (كل تعليمة في سطر)</label>'
+        +'<textarea id="cl-instructions" data-clfield="instructions" rows="5">'+esc(c.instructions||"")+'</textarea>';
+    }else if(state.clicheModel==="m2"){
+      h+='<div class="row">'+fld("school","المدرسة","اسم المدرسة")+fld("subject","المادة","المادة")+'</div>'
+        +'<div class="row">'+fld("className","الصف","الصف")+fld("time","الزمن","مثال: ساعة ونصف")+'</div>'
+        +fld("region","إدارة التعليم بمنطقة","اسم المنطقة")
+        +fld("examTitle","سطر عنوان الاختبار","مثال: أسئلة الاختبار النهائي لمقرر … لعام … (الدور الأول)")
+        +fld("total","الدرجة الكلية في الكليشة","تُؤخذ من درجة الترويسة إن تركتها فارغة")
+        +fld("phrase","عبارة أسفل الصفحة","استعيني بالمولى وتوكلي عليه…");
+    }else{
+      h+='<div class="row">'+fld("region","إدارة التعليم بمنطقة","اسم المنطقة")+fld("school","اسم المدرسة","اسم المدرسة")+'</div>'
+        +'<div class="row">'+fld("day","اليوم","مثال: الأحد")+fld("date","التاريخ","مثال: ١٤٤٨/٥/١٠هـ")+'</div>'
+        +'<div class="row">'+fld("subject","المادة","المادة")+fld("className","الصف","الصف")+'</div>'
+        +fld("time","الزمن","مثال: ساعتين")
+        +fld("examTitle","عنوان الاختبار","مثال: اختبار الفصل الدراسي الثاني (الدور الأول) لمادة … للعام الدراسي …")
+        +fld("total","الدرجة الكلية في الكليشة","تُؤخذ من درجة الترويسة إن تركتها فارغة");
+    }
+  }
+  $("clicheFields").innerHTML=h;
 }
 function fitPreview(){
   var area = $("previewArea");
@@ -1120,6 +1629,10 @@ bindRange("tfTableW","tfTableWOut","tfTableW",pct);
 bindRange("tfRowPadY","tfRowPadYOut","tfRowPadY",function(v){return ar(v);});
 bindRange("tfAnsW","tfAnsWOut","tfAnsW",function(v){return ar(v);});
 bindRange("tfBoxSize","tfBoxSizeOut","tfBoxSize",function(v){return ar(v);});
+bindRange("tfCellPadX","tfCellPadXOut","tfCellPadX",function(v){return ar(v);});
+bindRange("tfNumW","tfNumWOut","tfNumW",function(v){return ar(v);});
+bindRange("mcqTableW","mcqTableWOut","mcqTableW",pct);
+bindRange("tblGapX","tblGapXOut","tblGapX",function(v){return ar(v);});
 /* خط كل قسم كله مع بعض: منزلق واحد يحرّك كل أسئلة القسم، مو سؤال سؤال */
 function bindPartFont(id,outId,type){
   var el=$(id),out=$(outId);
@@ -1187,7 +1700,15 @@ function renderHeaderControls(){
   });
   $("headerControls").innerHTML = h;
   $("logoShow").checked = state.logoShow;
-  $("logoPreview").innerHTML = state.logo ? '<img class="logo-thumb" src="'+state.logo+'" alt="الشعار الحالي" style="width:'+state.logoSize+'px">' : "";
+  var eff=effectiveLogo();
+  $("logoPreview").innerHTML = eff ? '<img class="logo-thumb" src="'+eff+'" alt="الشعار الحالي" style="width:'+(state.logo?state.logoSize:Math.round(state.logoSize*1.55))+'px">' : "";
+  $("logoHint").textContent = state.logoOff
+    ? "الشعار محذوف — لن يظهر في الترويسة ولا في صفحة الكليشة، وتقدرين تعيدين شعار وزارة التعليم أو ترفعين بديلًا."
+    : state.logo
+      ? "هذا شعار مرفوع منك يظهر في الترويسة وفي صفحة الكليشة، وتقدرين تحذفينه أو تعيدين شعار وزارة التعليم."
+      : "شعار وزارة التعليم هو الشعار التلقائي في الترويسة وفي صفحة الكليشة، وتقدرين تحذفينه أو تستبدلينه بصورة من عندك.";
+  $("logoMinistry").hidden = !(state.logoOff || state.logo);
+  $("logoDelete").hidden = state.logoOff;
   var ls2=$("logoSize2"); if(ls2){ ls2.value=state.logoSize; $("logoSize2Out").textContent=ar(state.logoSize); }
 }
 $("headerControls").addEventListener("input",function(e){
@@ -1200,11 +1721,18 @@ $("headerControls").addEventListener("change",function(e){
 });
 $("logoShow").addEventListener("change",function(e){ state.logoShow = e.target.checked; renderPreview(); });
 $("logoDelete").addEventListener("click",function(){
-  state.logo = null; state.logoShow = false; renderHeaderControls(); renderPreview(); setStatus("حُذف الشعار من الصفحة.");
+  state.logo = null; state.logoOff = true; state.logoShow = false;
+  renderHeaderControls(); renderClicheControls(); renderPreview();
+  setStatus("حُذف الشعار من الترويسة ومن صفحة الكليشة، وتقدرين تعيدين شعار وزارة التعليم من زر «إعادة شعار وزارة التعليم».");
+});
+$("logoMinistry").addEventListener("click",function(){
+  state.logo = null; state.logoOff = false; state.logoShow = true;
+  renderHeaderControls(); renderClicheControls(); renderPreview();
+  setStatus("رجع شعار وزارة التعليم شعارًا تلقائيًا في الترويسة وفي صفحة الكليشة.");
 });
 $("logoFile").addEventListener("change",function(e){
   var file = e.target.files[0]; if(!file) return;
-  readImage(file,function(data){ state.logo=data; state.logoShow=true; renderHeaderControls(); renderPreview(); setStatus("تم وضع الشعار الجديد — تحكّمي بحجمه من الشريط تحت صورته مباشرة."); });
+  readImage(file,function(data){ state.logo=data; state.logoOff=false; state.logoShow=true; renderHeaderControls(); renderClicheControls(); renderPreview(); setStatus("تم وضع الشعار الجديد — تحكّمي بحجمه من الشريط تحت صورته مباشرة."); });
   e.target.value="";
 });
 function readImage(file,cb){
@@ -2535,6 +3063,75 @@ function wordHTML(){
       +'<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]-->'
       /* صفحة A4 عمودية، وإذا عبّت الأسئلة الصفحة تنتقل التكملة لصفحة ثانية بنفس الحجم */
       +'<style>@page{size:210mm 297mm;margin:1.4cm;mso-page-orientation:portrait} body{'+base+'}</style></head><body dir="rtl">';
+  if(clicheVisible()){
+    /* صفحة الكليشة أول صفحة في الوورد أيضًا، بنفس النموذج والبيانات والألوان */
+    var cc=clicheColors(), cl=state.cliche, clLogo=effectiveLogo(), clTotal=clicheTotal();
+    var blank=function(v){ v=String(v||"").trim(); return v||"...................."; };
+    var ct=function(rows){ return '<table dir="rtl" width="100%" cellpadding="5" cellspacing="0" style="border-collapse:collapse;margin-bottom:6pt;">'+rows+'</table>'; };
+    var cd=function(txt,w,sh,bold,align){ return '<td'+(w?' width="'+w+'"':"")+(sh?' bgcolor="'+sh+'"':"")
+      +' style="border:1.2pt solid '+cc.accent+';'+(sh?'background:'+sh+';':"")+'vertical-align:middle;">'
+      +p(txt,(bold?"font-weight:bold;":"")+"text-align:"+(align||"center")+";font-size:12.5pt;")+'</td>'; };
+    var logoTd=function(w){ return '<td width="'+w+'" align="center" valign="middle" style="border:1.2pt solid '+cc.accent+';">'
+      +(clLogo?'<img src="'+clLogo+'" width="170">':"")+'</td>'; };
+    if(state.clicheModel==="m1"){
+      h+=ct('<tr>'+cd("المملكة العربية السعودية","27%",null,true)+logoTd("46%")+cd("المادة / "+blank(cl.subject),"27%",null,true,"right")+'</tr>'
+        +'<tr>'+cd("وزارة التعليم",null,null,true)+cd("",null)+cd("الصف / "+blank(cl.className),null,null,true,"right")+'</tr>'
+        +'<tr>'+cd("إدارة التعليم بمنطقة "+blank(cl.region),null,null,true)+cd("",null)+cd("الزمن / "+blank(cl.time),null,null,true,"right")+'</tr>'
+        +'<tr>'+cd(blank(cl.school),null,null,true)+cd("",null)+cd("الفصل الدراسي / "+blank(cl.term),null,null,true,"right")+'</tr>'
+        +'<tr>'+cd("العام الدراسي / "+blank(cl.year),null,null,true)+cd("",null)+cd("الدور / "+blank(cl.round),null,null,true,"right")+'</tr>');
+      var grow=function(a,b,c2,d,e,f2,sh){ return '<tr>'+cd(a,"24%",sh,true)+cd(b,"11%",sh)+cd(c2,"19%",sh)+cd(d,"12%",sh)+cd(e,"17%",sh)+cd(f2,"17%",sh)+'</tr>'; };
+      h+=ct(grow("السؤال","الدرجة","روجعت وبقيت","","اسم المصحح","توقيعه",cc.band)
+        +grow("الأول","","","","","")+grow("الثاني","","روجعت وزيدت","","اسم المراجع","توقيعه")
+        +grow("الثالث","","","","","")+grow("مجموع درجات الطالب","","روجعت ونقصت","","اسم المراجع","توقيعه")
+        +grow("المجموع الكلي للدرجات",blank(clTotal),"","","","")
+        +'<tr><td colspan="6" style="border:1.2pt solid '+cc.accent+';">'+p("مجموع درجات الطالب كتابة","font-weight:bold;text-align:center;")+'</td></tr>'
+        +'<tr>'+cd("اسم الطالب",null,cc.band,true)+'<td colspan="3" style="border:1.2pt solid '+cc.accent+';"></td>'+cd("رقم الجلوس",null,cc.band,true)+cd("",null)+'</tr>');
+      var instr=String(cl.instructions||"").split("\n").map(function(x){return x.trim();}).filter(Boolean);
+      if(instr.length){
+        h+=p("تعليمات الاختبار:","font-weight:bold;text-decoration:underline;margin-top:60pt;");
+        instr.forEach(function(x){ h+=p("•  "+x,"font-weight:bold;"); });
+      }
+    }else if(state.clicheModel==="m2"){
+      h+=ct('<tr>'+cd("المدرسة","13%",cc.band,true)+cd(blank(cl.school),"23%",null,true)
+        +'<td width="34%" style="border:1.2pt solid '+cc.accent+';vertical-align:middle;">'+p("المملكة العربية السعودية وزارة التعليم","font-weight:bold;text-align:center;")+p("إدارة التعليم بمنطقة "+blank(cl.region),"font-weight:bold;text-align:center;")+'</td>'
+        +logoTd("30%")+'</tr>'
+        +'<tr>'+cd("المادة",null,cc.band,true)+cd(blank(cl.subject),null,null,true)+cd("",null)+cd("الزمن: "+blank(cl.time),null,cc.band,true)+'</tr>'
+        +'<tr>'+cd("الصف",null,cc.band,true)+cd(blank(cl.className),null,null,true)+cd("",null)+cd("",null)+'</tr>'
+        +'<tr><td colspan="4" style="border:1.2pt solid '+cc.accent+';">'+p(blank(cl.examTitle),"font-weight:bold;text-align:center;font-size:13.5pt;")+'</td></tr>');
+      h+='<p style="height:36pt;margin:0;"></p>';
+      h+=ct('<tr>'+cd("اسم الطالبة","16%",cc.band,true)+cd("","34%")+cd("الصف","12%",cc.band,true)+cd("","14%")+cd("الشعبة","12%",cc.band,true)+cd("","12%")+'</tr>');
+      h+='<p style="height:30pt;margin:0;"></p>';
+      var hrow=function(a,b,c2){ return '<tr>'+cd(a,"16%",cc.band,true)+cd(b,"16%")+cd(c2,"18%")+cd("","17%")+cd("","17%")+cd("","16%")+'</tr>'; };
+      h+=ct('<tr>'+cd("السؤال","16%",cc.band,true)+cd("الدرجة رقمًا","16%",cc.band,true)+cd("الدرجة كتابةً","18%",cc.band,true)
+          +cd("المصححة","17%",cc.band,true)+cd("المراجعة","17%",cc.band,true)+cd("المدققة","16%",cc.band,true)+'</tr>'
+        +hrow("السؤال (١)","","")+hrow("السؤال (٢)","","")+hrow("السؤال (٣)","","")
+        +hrow("المجموع","",blank(clTotal)));
+      if(String(cl.phrase||"").trim()) h+=p(cl.phrase,"font-weight:bold;text-align:center;margin-top:48pt;");
+    }else{
+      h+=ct('<tr><td width="34%" style="border:1.2pt solid '+cc.accent+';vertical-align:middle;">'
+          +p("المملكة العربية السعودية","font-weight:bold;text-align:center;")+p("وزارة التعليم","text-align:center;")
+          +p("إدارة التعليم بمنطقة "+blank(cl.region),"text-align:center;")+p(blank(cl.school),"text-align:center;")+'</td>'
+        +'<td width="32%" align="center" valign="middle" style="border:1.2pt solid '+cc.accent+';">'
+          +(clLogo?'<img src="'+clLogo+'" width="150">':"")+p("رؤية VISION 2030","font-weight:bold;text-align:center;color:#0e9a8b;")+'</td>'
+        +'<td width="34%" style="border:1.2pt solid '+cc.accent+';vertical-align:middle;">'
+          +p("اليوم: "+blank(cl.day))+p("التاريخ: "+blank(cl.date))+p("المادة: "+blank(cl.subject))
+          +p("الصف: "+blank(cl.className))+p("الزمن: "+blank(cl.time))+'</td></tr>');
+      h+='<p style="height:24pt;margin:0;"></p>';
+      h+=ct('<tr><td style="border:1.2pt solid '+cc.accent+';background:'+cc.band+';" bgcolor="'+cc.band+'">'
+          +p(blank(cl.examTitle),"font-weight:bold;text-align:center;font-size:13.5pt;")+'</td></tr>');
+      h+=ct('<tr>'+cd("اسم الطالبة","18%",cc.band,true)+cd("","82%")+'</tr>'
+        +'<tr>'+cd("الصف",null,cc.band,true)+cd("",null)+'</tr>'
+        +'<tr>'+cd("رقم الجلوس",null,cc.band,true)+cd("(            )",null)+'</tr>');
+      h+='<p style="height:18pt;margin:0;"></p>';
+      var grow3=function(a,sh){ return '<tr>'+cd(a,"15%",sh,true)+cd("","10%",sh)+cd("","13%",sh)+cd("","15%",sh)+cd("","16%",sh)+cd("","16%",sh)+cd("","15%",sh)+'</tr>'; };
+      h+=ct('<tr>'+cd("رقم السؤال","15%",cc.band,true)+cd("الدرجة","10%",cc.band,true)+cd("الدرجة المستحقة","13%",cc.band,true)
+          +cd("الدرجة كتابة","15%",cc.band,true)+cd("اسم المصححة","16%",cc.band,true)+cd("اسم المراجعة","16%",cc.band,true)+cd("اسم المدققة","15%",cc.band,true)+'</tr>'
+        +grow3("السؤال الأول",cc.band)+grow3("السؤال الثاني",cc.band)+grow3("السؤال الثالث",cc.band)
+        +'<tr>'+cd("المجموع الكلي","15%",cc.band,true)+cd(blank(clTotal),"10%",null,true)
+        +'<td colspan="5" style="border:1.2pt solid '+cc.accent+';"></td></tr>');
+    }
+    h+='<br clear="all" style="page-break-before:always">';
+  }
   var headPt=Math.max(8,Math.round(state.fontSize*0.95*state.headFont/100));
   var headPt1=Math.round(headPt*1.08);
   if(state.headOffset>0) h+='<p dir="rtl" style="height:'+Math.round(state.headOffset*0.75)+'pt;margin:0;"></p>';
@@ -2544,7 +3141,8 @@ function wordHTML(){
   var left=[f.examTitle,f.subject,f.total].filter(function(x){return x.show&&x.text.trim();})
     .map(function(x,i){return p(x.text,"text-align:center;font-size:"+(i===0?headPt1:headPt)+"pt;"+(i===0?"font-weight:bold;":""));}).join("");
   var logoCell="";
-  if(state.logoShow&&state.logo) logoCell='<img src="'+state.logo+'" width="'+Math.round(state.logoSize*0.8)+'">';
+  var effLogoW=state.logoShow?effectiveLogo():null;
+  if(effLogoW) logoCell='<img src="'+effLogoW+'" width="'+Math.round(state.logoSize*(state.logo?0.8:1.24))+'">';
   h+='<table dir="rtl" align="center" width="'+state.headWidth+'%" cellpadding="'+Math.max(0,Math.round(4+state.headPadY*0.75))+'" cellspacing="0" style="border-bottom:2.5pt double '+c+';"><tr>'
     +'<td width="38%" valign="middle">'+right+'</td>'
     +'<td width="24%" align="center" valign="middle">'+logoCell+'</td>'
@@ -2572,19 +3170,23 @@ function wordHTML(){
         +(part.mark.trim()?'<td align="left" width="24%" style="padding:'+titlePadPt+'pt 10pt;">'+p("الدرجة: "+part.mark.trim(),"font-weight:bold;font-size:"+Math.round(titlePt*0.95)+"pt;")+'</td>':"")
         +'</tr></table>';
     }
-    if(isYellowW && part.type==="tf" && part.questions.length){
+    if(part.type==="tf" && part.questions.length){
       var tfThPt=Math.max(8,Math.round(state.fontSize*0.95*partScale(part)));
       var tfAnsPct=Math.max(8,Math.min(30,Math.round(state.tfAnsW/6.98)));
-      h+='<table dir="rtl" align="center" width="'+state.tfTableW+'%" cellpadding="'+Math.max(0,Math.round(state.tfRowPadY*0.75))+'" cellspacing="0" style="margin-top:'+Math.round(state.headGap*0.75)+'pt;border-collapse:collapse;">'
-        +'<tr><th width="8%" bgcolor="#fff9c4" style="border:1pt solid #111;background:#fff9c4;">'+p("م","font-weight:bold;text-align:center;font-size:"+tfThPt+"pt;")+'</th>'
-        +'<th bgcolor="#fff9c4" style="border:1pt solid #111;background:#fff9c4;">'+p("العبارة","font-weight:bold;text-align:center;font-size:"+tfThPt+"pt;")+'</th>'
-        +'<th width="'+tfAnsPct+'%" bgcolor="#fff9c4" style="border:1pt solid #111;background:#fff9c4;">'+p("الإجابة","font-weight:bold;text-align:center;font-size:"+tfThPt+"pt;")+'</th></tr>';
+      var tfNumPct=Math.max(5,Math.min(20,Math.round(state.tfNumW/6.98)));
+      var tfHeadBg=isYellowW?"#fff9c4":mixWhite(state.color,0.12);
+      var tfBc=state.tblColorMode==="theme"?c:"#1a1a1a";
+      var tfPadXpt=Math.round(state.tfCellPadX*0.75);
+      h+='<table dir="rtl" align="center" width="'+state.tfTableW+'%" cellpadding="'+Math.max(0,Math.round(state.tfRowPadY*0.75))+'" cellspacing="'+Math.round(state.tblGapX*0.75)+'" style="margin-top:'+Math.round(state.headGap*0.75)+'pt;border-collapse:collapse;">'
+        +'<tr><th width="'+tfNumPct+'%" bgcolor="'+tfHeadBg+'" style="border:1pt solid '+tfBc+';background:'+tfHeadBg+';padding-left:'+tfPadXpt+'pt;padding-right:'+tfPadXpt+'pt;">'+p("م","font-weight:bold;text-align:center;font-size:"+tfThPt+"pt;")+'</th>'
+        +'<th bgcolor="'+tfHeadBg+'" style="border:1pt solid '+tfBc+';background:'+tfHeadBg+';padding-left:'+tfPadXpt+'pt;padding-right:'+tfPadXpt+'pt;">'+p("العبارة","font-weight:bold;text-align:center;font-size:"+tfThPt+"pt;")+'</th>'
+        +'<th width="'+tfAnsPct+'%" bgcolor="'+tfHeadBg+'" style="border:1pt solid '+tfBc+';background:'+tfHeadBg+';padding-left:'+tfPadXpt+'pt;padding-right:'+tfPadXpt+'pt;">'+p("الإجابة","font-weight:bold;text-align:center;font-size:"+tfThPt+"pt;")+'</th></tr>';
       part.questions.forEach(function(q,i){
         var bsW=Math.round(tfBoxPx(q)*0.75);
         var tfQPt=Math.max(8,Math.round(state.fontSize*0.95*(q.qFont||100)/100*partScale(part)));
-        h+='<tr><td align="center" style="border:1pt solid #111;">'+p(ar(i+1),"font-weight:bold;text-align:center;font-size:"+tfThPt+"pt;")+'</td>'
-          +'<td style="border:1pt solid #111;">'+p(q.text.replace(/\s*\n\s*/g," ")+(q.mark.trim()?"   ("+q.mark.trim()+")":""),"font-weight:bold;font-size:"+tfQPt+"pt;line-height:1.35;white-space:nowrap;")+'</td>'
-          +'<td align="center" style="border:1pt solid #111;"><table cellpadding="0" cellspacing="0" align="center"><tr>'
+        h+='<tr><td align="center" style="border:1pt solid '+tfBc+';padding-left:'+tfPadXpt+'pt;padding-right:'+tfPadXpt+'pt;">'+p(ar(i+1),"font-weight:bold;text-align:center;font-size:"+tfThPt+"pt;")+'</td>'
+          +'<td style="border:1pt solid '+tfBc+';padding-left:'+tfPadXpt+'pt;padding-right:'+tfPadXpt+'pt;">'+p(q.text.replace(/\s*\n\s*/g," ")+(q.mark.trim()?"   ("+q.mark.trim()+")":""),"font-weight:bold;font-size:"+tfQPt+"pt;line-height:1.35;white-space:nowrap;")+'</td>'
+          +'<td align="center" style="border:1pt solid '+tfBc+';padding-left:'+tfPadXpt+'pt;padding-right:'+tfPadXpt+'pt;"><table cellpadding="0" cellspacing="0" align="center"><tr>'
           +'<td width="'+bsW+'pt" height="'+bsW+'pt" style="border:1.4pt solid #333;width:'+bsW+'pt;height:'+bsW+'pt;">&nbsp;</td>'
           +'</tr></table></td></tr>';
       });
@@ -2614,7 +3216,7 @@ function wordHTML(){
         var cell='border:'+bw+'pt solid '+bc+';padding:'+Math.round(effOptPad(q)*0.75)+'pt '+pxPt+'pt;vertical-align:middle;';
         var hasImgsW=q.imgs&&q.imgs.length>0;
         var imgColsW=(hasImgsW&&cols>1)?(cols>=4?2:1):0;
-        h+='<table dir="rtl" width="100%" cellpadding="0" cellspacing="0" style="margin-top:'+Math.round(effGap(part,q,i)*0.75)+'pt;border-collapse:collapse;">';
+        h+='<table dir="rtl" align="center" width="'+state.mcqTableW+'%" cellpadding="0" cellspacing="'+Math.round(state.tblGapX*0.75)+'" style="margin-top:'+Math.round(effGap(part,q,i)*0.75)+'pt;border-collapse:collapse;">';
         h+='<tr><td colspan="'+(cols-imgColsW)+'" bgcolor="'+shade+'" style="'+qCell+'">'
           +p(qText,"font-size:"+qPt+"pt;font-weight:bold;")+(imgColsW?"":qImgsW())+'</td>';
         if(imgColsW) h+='<td colspan="'+imgColsW+'" bgcolor="'+shade+'" style="'+qCell+'text-align:center;">'+qImgsW()+'</td>';
@@ -2781,6 +3383,7 @@ function docxBlob(){
     o=o||{};
     var total=colWs.reduce(function(a,b){return a+b;},0);
     return '<w:tbl><w:tblPr><w:tblW w:w="'+Math.round(total)+'" w:type="dxa"/><w:bidiVisual/>'
+      +(o.gapX?'<w:tblCellSpacing w:w="'+Math.round(o.gapX*15)+'" w:type="dxa"/>':"")
       +bordersXml(o.borders||{all:{sz:8,color:"#1a1a1a"}})
       +'<w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>'
       +colWs.map(function(w){return '<w:gridCol w:w="'+Math.round(w)+'"/>';}).join("")
@@ -2794,6 +3397,107 @@ function docxBlob(){
     }).join("");
   }
   var body="";
+  if(clicheVisible()){
+    /* صفحة الكليشة أول صفحة في ملف الوورد أيضًا، بنفس النموذج والبيانات والألوان */
+    var cc=clicheColors(), cl=state.cliche, clLogo=effectiveLogo(), clTotal=clicheTotal(), W=CONTENT_W;
+    var blank=function(v){ v=String(v||"").trim(); return v||"...................."; };
+    var P=function(t,sz,b,center){ return textPara(t,{pt:sz||13,bold:!!b,align:center?"center":"right",after:1,line:1.35}); };
+    var C=function(content,w,sh){ return cell(content,{w:w,shade:sh||null,padY:60}); };
+    var clBorders={borders:{all:{sz:10,color:cc.accent}}};
+    var logoC=function(w){ return C(clLogo?para(imgRun(clLogo,150),{align:"center",after:0}):P("",13),w); };
+    if(state.clicheModel==="m1"){
+      body+=table([
+        [C(P("المملكة العربية السعودية",14,true,true),W*0.27),logoC(W*0.46),C(P("المادة / "+blank(cl.subject),13,true),W*0.27)],
+        [C(P("وزارة التعليم",13,true,true),W*0.27),C(P("",13),W*0.46),C(P("الصف / "+blank(cl.className),13,true),W*0.27)],
+        [C(P("إدارة التعليم بمنطقة "+blank(cl.region),13,true,true),W*0.27),C(P("",13),W*0.46),C(P("الزمن / "+blank(cl.time),13,true),W*0.27)],
+        [C(P(blank(cl.school),13,true,true),W*0.27),C(P("",13),W*0.46),C(P("الفصل الدراسي / "+blank(cl.term),13,true),W*0.27)],
+        [C(P("العام الدراسي / "+blank(cl.year),13,true,true),W*0.27),C(P("",13),W*0.46),C(P("الدور / "+blank(cl.round),13,true),W*0.27)]
+      ],[W*0.27,W*0.46,W*0.27],clBorders);
+      var grow=function(a,b,c2,d,e,f2,sh){
+        return [C(P(a,13,true,true),W*0.24,sh),C(P(b,13,false,true),W*0.11,sh),C(P(c2,13,false,true),W*0.19,sh),
+                C(P(d,13,false,true),W*0.12,sh),C(P(e,13,false,true),W*0.17,sh),C(P(f2,13,false,true),W*0.17,sh)];
+      };
+      body+=table([
+        grow("السؤال","الدرجة","روجعت وبقيت","","اسم المصحح","توقيعه",cc.band),
+        grow("الأول","","","","",""),
+        grow("الثاني","","روجعت وزيدت","","اسم المراجع","توقيعه"),
+        grow("الثالث","","","","",""),
+        grow("مجموع درجات الطالب","","روجعت ونقصت","","اسم المراجع","توقيعه"),
+        grow("المجموع الكلي للدرجات",blank(clTotal),"","","",""),
+        [cell(P("مجموع درجات الطالب كتابة",13,true,true),{w:W,span:6,padY:60})],
+        [C(P("اسم الطالب",13,true,true),W*0.24,cc.band),cell(P("",13),{w:W*0.42,span:3,padY:60}),
+         C(P("رقم الجلوس",13,true,true),W*0.17,cc.band),C(P("",13),W*0.17)]
+      ],[W*0.24,W*0.11,W*0.19,W*0.12,W*0.17,W*0.17],clBorders);
+      var instr=String(cl.instructions||"").split("\n").map(function(x){return x.trim();}).filter(Boolean);
+      if(instr.length){
+        body+=spacer(90);
+        body+=textPara("تعليمات الاختبار:",{pt:15,bold:true,before:6,after:4});
+        instr.forEach(function(x){ body+=textPara("•  "+x,{pt:14,bold:true,after:3}); });
+      }
+    }else if(state.clicheModel==="m2"){
+      body+=table([
+        [C(P("المدرسة",13,true,true),W*0.13,cc.band),C(P(blank(cl.school),13,true,true),W*0.23),
+         C(P("المملكة العربية السعودية وزارة التعليم",14,true,true)+P("إدارة التعليم بمنطقة "+blank(cl.region),13,true,true),W*0.34),logoC(W*0.30)],
+        [C(P("المادة",13,true,true),W*0.13,cc.band),C(P(blank(cl.subject),13,true,true),W*0.23),
+         C(P("",13),W*0.34),C(P("الزمن: "+blank(cl.time),13,true,true),W*0.30,cc.band)],
+        [C(P("الصف",13,true,true),W*0.13,cc.band),C(P(blank(cl.className),13,true,true),W*0.23),
+         C(P("",13),W*0.34),C(P("",13),W*0.30)],
+        [cell(P(blank(cl.examTitle),14,true,true),{w:W,span:4,padY:80})]
+      ],[W*0.13,W*0.23,W*0.34,W*0.30],clBorders);
+      body+=spacer(42);
+      body+=table([[C(P("اسم الطالبة",13,true,true),W*0.16,cc.band),C(P("",13),W*0.34),
+                     C(P("الصف",13,true,true),W*0.12,cc.band),C(P("",13),W*0.14),
+                     C(P("الشعبة",13,true,true),W*0.12,cc.band),C(P("",13),W*0.12)]],
+        [W*0.16,W*0.34,W*0.12,W*0.14,W*0.12,W*0.12],clBorders);
+      body+=spacer(36);
+      var hrow=function(a,b,c2,sh){
+        return [C(P(a,13,true,true),W*0.16,sh||cc.band),C(P(b,13,false,true),W*0.16,sh),C(P(c2,13,false,true),W*0.18,sh),
+                C(P("",13),W*0.17,sh),C(P("",13),W*0.17,sh),C(P("",13),W*0.16,sh)];
+      };
+      body+=table([
+        [C(P("السؤال",13,true,true),W*0.16,cc.band),C(P("الدرجة رقمًا",13,true,true),W*0.16,cc.band),
+         C(P("الدرجة كتابةً",13,true,true),W*0.18,cc.band),C(P("المصححة",13,true,true),W*0.17,cc.band),
+         C(P("المراجعة",13,true,true),W*0.17,cc.band),C(P("المدققة",13,true,true),W*0.16,cc.band)],
+        hrow("السؤال (١)","",""),hrow("السؤال (٢)","",""),hrow("السؤال (٣)","",""),
+        hrow("المجموع","",blank(clTotal))
+      ],[W*0.16,W*0.16,W*0.18,W*0.17,W*0.17,W*0.16],clBorders);
+      if(String(cl.phrase||"").trim()){
+        body+=spacer(60);
+        body+=textPara(cl.phrase,{pt:15,bold:true,align:"center"});
+      }
+    }else{
+      body+=table([[
+        C(P("المملكة العربية السعودية",14,true,true)+P("وزارة التعليم",13,true,true)
+          +P("إدارة التعليم بمنطقة "+blank(cl.region),13,true,true)+P(blank(cl.school),13,true,true),W*0.34),
+        C((clLogo?para(imgRun(clLogo,140),{align:"center",after:0}):P("",13))+P("رؤية VISION 2030",14,true,true),W*0.32),
+        C(P("اليوم: "+blank(cl.day),13,true)+P("التاريخ: "+blank(cl.date),13,true)
+          +P("المادة: "+blank(cl.subject),13,true)+P("الصف: "+blank(cl.className),13,true)
+          +P("الزمن: "+blank(cl.time),13,true),W*0.34)
+      ]],[W*0.34,W*0.32,W*0.34],clBorders);
+      body+=spacer(30);
+      body+=table([[C(P(blank(cl.examTitle),14,true,true),W,cc.band)]],[W],clBorders);
+      body+=table([
+        [C(P("اسم الطالبة",13,true,true),W*0.18,cc.band),C(P("",13),W*0.82)],
+        [C(P("الصف",13,true,true),W*0.18,cc.band),C(P("",13),W*0.82)],
+        [C(P("رقم الجلوس",13,true,true),W*0.18,cc.band),C(P("(            )",13,false,true),W*0.82)]
+      ],[W*0.18,W*0.82],clBorders);
+      body+=spacer(24);
+      var grow3=function(a,sh){
+        return [C(P(a,13,true,true),W*0.15,sh),C(P("",13),W*0.10,sh),C(P("",13),W*0.13,sh),
+                C(P("",13),W*0.15,sh),C(P("",13),W*0.16,sh),C(P("",13),W*0.16,sh),C(P("",13),W*0.15,sh)];
+      };
+      body+=table([
+        [C(P("رقم السؤال",13,true,true),W*0.15,cc.band),C(P("الدرجة",13,true,true),W*0.10,cc.band),
+         C(P("الدرجة المستحقة",13,true,true),W*0.13,cc.band),C(P("الدرجة كتابة",13,true,true),W*0.15,cc.band),
+         C(P("اسم المصححة",13,true,true),W*0.16,cc.band),C(P("اسم المراجعة",13,true,true),W*0.16,cc.band),
+         C(P("اسم المدققة",13,true,true),W*0.15,cc.band)],
+        grow3("السؤال الأول",cc.band),grow3("السؤال الثاني",cc.band),grow3("السؤال الثالث",cc.band),
+        [C(P("المجموع الكلي",13,true,true),W*0.15,cc.band),C(P(blank(clTotal),13,true,true),W*0.10),
+         cell(P("",13),{w:W*0.75,span:5,padY:60})]
+      ],[W*0.15,W*0.10,W*0.13,W*0.15,W*0.16,W*0.16,W*0.15],clBorders);
+    }
+    body+='<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
+  }
   var headPt=Math.max(8,Math.round(state.fontSize*0.95*state.headFont/100));
   var headPt1=Math.round(headPt*1.08);
   if(state.headOffset>0) body+=spacer(state.headOffset*0.75);
@@ -2804,7 +3508,8 @@ function docxBlob(){
       .map(function(x,i){ return textPara(x.text,{align:"center",pt:i===0?headPt1:headPt,bold:i===0,after:1,line:1.35}); }).join("");
   }
   var headW=CONTENT_W*(state.headWidth||100)/100;
-  var logoXml=(state.logoShow&&state.logo)?para(imgRun(state.logo,state.logoSize*0.6),{align:"center",after:0}):para("",{pt:2,after:0});
+  var effLogoD=state.logoShow?effectiveLogo():null;
+  var logoXml=effLogoD?para(imgRun(effLogoD,state.logoSize*(state.logo?0.6:0.93)),{align:"center",after:0}):para("",{pt:2,after:0});
   body+=table([[cell(headCell([f.kingdom,f.ministry,f.admin,f.school]),{w:headW*0.38}),
                  cell(logoXml,{w:headW*0.24}),
                  cell(headCell([f.examTitle,f.subject,f.total]),{w:headW*0.38})]],
@@ -2836,21 +3541,24 @@ function docxBlob(){
       if(part.mark.trim()) tRow.push(cell(textPara("الدرجة: "+part.mark.trim(),{bold:true,pt:Math.round(titlePt*0.95),align:"left",after:0}),{w:tCols[1],shade:"#f7f7f7",padY:titlePad}));
       body+=table([tRow],tCols,{borders:{all:{sz:10,color:"#"+c}}});
     }
-    if(isYellow && part.type==="tf" && part.questions.length){
+    if(part.type==="tf" && part.questions.length){
       var tfThPt=Math.max(8,Math.round(state.fontSize*0.95*partScale(part)));
       var tfW=CONTENT_W*(state.tfTableW||100)/100;
       var ansW=tfW*Math.max(0.08,Math.min(0.3,state.tfAnsW/698));
-      var numW=tfW*0.08, stmtW=tfW-numW-ansW;
-      var rows=[[cell(textPara("م",{bold:true,align:"center",pt:tfThPt,after:0}),{w:numW,shade:"#fff9c4"}),
-                 cell(textPara("العبارة",{bold:true,align:"center",pt:tfThPt,after:0}),{w:stmtW,shade:"#fff9c4"}),
-                 cell(textPara("الإجابة",{bold:true,align:"center",pt:tfThPt,after:0}),{w:ansW,shade:"#fff9c4"})]];
+      var numW=tfW*Math.max(0.05,Math.min(0.2,state.tfNumW/698)), stmtW=tfW-numW-ansW;
+      var tfHeadBg=isYellow?"#fff9c4":mixWhite(state.color,0.12);
+      var tfBc=state.tblColorMode==="theme"?"#"+c:"#1a1a1a";
+      var tfPadX=state.tfCellPadX*15;
+      var rows=[[cell(textPara("م",{bold:true,align:"center",pt:tfThPt,after:0}),{w:numW,shade:tfHeadBg,padX:tfPadX}),
+                 cell(textPara("العبارة",{bold:true,align:"center",pt:tfThPt,after:0}),{w:stmtW,shade:tfHeadBg,padX:tfPadX}),
+                 cell(textPara("الإجابة",{bold:true,align:"center",pt:tfThPt,after:0}),{w:ansW,shade:tfHeadBg,padX:tfPadX})]];
       part.questions.forEach(function(q,i){
         var tfQPt=Math.max(8,Math.round(state.fontSize*0.95*(q.qFont||100)/100*partScale(part)));
-        rows.push([cell(textPara(ar(i+1),{bold:true,align:"center",pt:tfThPt,after:0}),{w:numW}),
-          cell(textPara(q.text.replace(/\s*\n\s*/g," ")+(q.mark.trim()?"   ("+q.mark.trim()+")":""),{bold:true,pt:tfQPt,after:0,line:1.35}),{w:stmtW}),
-          cell(textPara("☐",{align:"center",pt:Math.max(12,Math.round(tfBoxPx(q)*0.75)),after:0,line:1}),{w:ansW})]);
+        rows.push([cell(textPara(ar(i+1),{bold:true,align:"center",pt:tfThPt,after:0}),{w:numW,padX:tfPadX}),
+          cell(textPara(q.text.replace(/\s*\n\s*/g," ")+(q.mark.trim()?"   ("+q.mark.trim()+")":""),{bold:true,pt:tfQPt,after:0,line:1.35}),{w:stmtW,padX:tfPadX}),
+          cell(textPara("☐",{align:"center",pt:Math.max(12,Math.round(tfBoxPx(q)*0.75)),after:0,line:1}),{w:ansW,padX:tfPadX})]);
       });
-      body+=table(rows,[numW,stmtW,ansW],{borders:{all:{sz:8,color:"#111111"}}});
+      body+=table(rows,[numW,stmtW,ansW],{borders:{all:{sz:8,color:tfBc}},gapX:state.tblGapX});
       return;
     }
     if(part.inst.trim()) body+=textPara(part.inst,{before:4});
@@ -2866,7 +3574,7 @@ function docxBlob(){
         var bc=state.tblColorMode==="theme"?"#"+c:"#1a1a1a";
         var bwSz=Math.max(4,Math.round(state.tblBW*0.75*8));
         var shade=state.qRowShade?"#f2f2f2":"#ffffff";
-        var colW=CONTENT_W/cols;
+        var colW=CONTENT_W*(state.mcqTableW||100)/100/cols;
         var hasImgs=q.imgs&&q.imgs.length>0;
         var imgCols=(hasImgs&&cols>1)?(cols>=4?2:1):0;
         if(gapPt>0) body+=spacer(gapPt);
@@ -2892,7 +3600,7 @@ function docxBlob(){
           mRows.push(row);
         }
         body+=table(mRows,Array.apply(null,{length:cols}).map(function(){return colW;}),
-          {borders:{all:{sz:bwSz,color:bc}}});
+          {borders:{all:{sz:bwSz,color:bc}},gapX:state.tblGapX});
         if(q.boxH||q.gapAfter) body+=spacer(((q.boxH||0)+(q.gapAfter||0))*0.75);
         return;
       }
@@ -3714,9 +4422,36 @@ $("importUndo").addEventListener("click",function(){
   importMsg("تم التراجع عن آخر استيراد ورجعت الترويسة والأقسام كما كانت قبله.");
 });
 
+/* ---------------- controls: cliche ---------------- */
+$("clicheOn").addEventListener("change",function(e){
+  state.clicheOn=e.target.checked;
+  if(state.clicheOn && state.clicheModel==="none") state.clicheModel="m1";
+  renderClicheControls(); renderPreview();
+  setStatus(state.clicheOn?"فُعّلت صفحة الكليشة وصارت الصفحة الأولى — عبّي بياناتها من خاناتها.":"أُلغيت صفحة الكليشة ولن تُضاف للاختبار ولا للحفظ.");
+});
+$("clicheGrid").addEventListener("click",function(e){
+  var b=e.target.closest("[data-cl]"); if(!b) return;
+  if(b.dataset.cl==="none"){ state.clicheOn=false; }
+  else{
+    if(state.clicheModel!==b.dataset.cl){ state.clicheColor=null; state.clicheAccent=null; }
+    state.clicheModel=b.dataset.cl; state.clicheOn=true;
+  }
+  renderClicheControls(); renderPreview();
+  setStatus(state.clicheOn?"اختير نموذج الكليشة وفُعّل كصفحة أولى، وكل بياناته قابلة للتعديل من خاناته.":"أُلغيت صفحة الكليشة ولن تُضاف للاختبار ولا للحفظ.");
+});
+function refreshClMinis(){ document.querySelectorAll("[data-clmini]").forEach(function(el){ el.outerHTML=clMiniHtml(el.getAttribute("data-clmini")); }); }
+$("clicheBand").addEventListener("input",function(e){ state.clicheColor=e.target.value; refreshClMinis(); renderPreview(); });
+$("clicheAccent").addEventListener("input",function(e){ state.clicheAccent=e.target.value; refreshClMinis(); renderPreview(); });
+$("clicheColorReset").addEventListener("click",function(){ state.clicheColor=null; state.clicheAccent=null; renderClicheControls(); renderPreview(); });
+$("clicheFields").addEventListener("input",function(e){
+  var k=e.target.dataset && e.target.dataset.clfield;
+  if(k){ state.cliche[k]=e.target.value; renderPreview(); }
+});
+
 /* ---------------- init ---------------- */
 renderTemplates();
 renderHeaderControls();
+renderClicheControls();
 renderParts();
 renderPreview();
 setStatus("الصفحة A4 عمودية، وإذا عبّت الأسئلة الصفحة تنتقل التكملة لصفحة ثانية بنفس الحجم. فعّلي أقسام الأسئلة اللي تبينها، واكتبي الأسئلة أو الصقيها، ثم احفظي PDF أو وورد.");
