@@ -240,11 +240,26 @@ input[type=color]{width:52px;height:42px;border:1px solid var(--line);border-rad
 .sheet[data-tpl=simple] .exam-header{border-bottom:1px solid #bbb;padding-bottom:12px}
 .sheet[data-tpl=simple] .student-row{border-bottom:1px solid #bbb}
 .sheet[data-tpl=simple] .sec-head{color:var(--main);border-bottom:1.6px solid var(--main);padding-bottom:3px}
-/* 3 wave */
-.sheet[data-tpl=wave]{padding-top:calc(var(--exam-pad,44px) + 34px)}
-.sheet .wave-svg{position:absolute;top:0;right:0;left:0;width:100%;height:64px;display:block}
-.sheet[data-tpl=wave] .sec-head{background:var(--soft2);border-radius:999px;padding:4px 18px;color:var(--main)}
-.sheet[data-tpl=wave] .student-row{border:1.4px solid var(--mid);border-radius:12px;padding:8px 16px}
+/* ألوان الجداول تتبع شكل القالب نفسه، لا لونًا واحدًا في كل القوالب */
+.sheet[data-tpl=classic]{--tbl-bc:var(--main);--qrow-bg:var(--soft2);--tf-head-bg:var(--soft2)}
+.sheet[data-tpl=simple]{--tbl-bc:#c7cfca;--qrow-bg:#ffffff;--tf-head-bg:#f3f5f3}
+.sheet[data-tpl=frame]{--tbl-bc:#b3a284;--qrow-bg:#fbf8f1;--tf-head-bg:#f4eedd}
+.sheet[data-tpl=shaded]{--tbl-bc:var(--main);--qrow-bg:var(--soft2);--tf-head-bg:var(--soft2)}
+.sheet[data-tpl=ministry]{--tbl-bc:var(--main);--qrow-bg:#e8f3ec;--tf-head-bg:#dcefe4}
+.sheet[data-tpl=navy]{--tbl-bc:var(--main);--qrow-bg:#e9eef5;--tf-head-bg:#dfe7f1}
+.sheet[data-tpl=boxes]{--tbl-bc:#c4b2ba;--qrow-bg:#ffffff;--tf-head-bg:#f6eef1}
+.sheet[data-tpl=simple] .mcq-table .ol,.sheet[data-tpl=classic] .mcq-table .ol{color:var(--main)}
+.sheet[data-tpl=frame] .sec-head{border-top:3px double var(--main);border-bottom:3px double var(--main);padding:5px 14px}
+.sheet[data-tpl=shaded] .q-block.q-mcq{background:#f7f7f7;border-radius:10px;padding:8px}
+.sheet[data-tpl=shaded] .mcq-table .mcq-opt{background:#ffffff}
+.sheet[data-tpl=ministry] .sec-head{background:var(--soft2);border-inline-start:7px solid #c9a227;padding:5px 14px}
+.sheet[data-tpl=ministry] .student-row{border-bottom:3px solid #c9a227}
+.sheet[data-tpl=ministry] .mcq-table .ol{color:var(--main)}
+.sheet[data-tpl=navy] .sec-head{background:var(--main);color:#fff;border-radius:999px;padding:5px 18px}
+.sheet[data-tpl=navy] .sec-head .mark{color:#fff}
+.sheet[data-tpl=navy] .mcq-table .ol{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--main);color:#fff;font-size:.9em}
+.sheet[data-tpl=boxes] .sec-head{border:1.8px solid var(--main);border-radius:999px;padding:5px 18px}
+.sheet[data-tpl=boxes] .q-block.q-mcq{border:1.5px solid var(--mid);border-radius:13px;padding:10px;background:#fff}
 /* 4 frame */
 .sheet[data-tpl=frame]::before{content:"";position:absolute;inset:17px;border:2.4px solid var(--main);pointer-events:none}
 .sheet[data-tpl=frame]::after{content:"";position:absolute;inset:23px;border:.9px solid var(--main);pointer-events:none}
@@ -312,14 +327,13 @@ input[type=color]{width:52px;height:42px;border:1px solid var(--line);border-rad
 .tf-table.tf-row-table{margin-top:-1.4px}
 .sheet[data-tpl=yellow] .exam-footer{justify-content:flex-end;font-weight:400;font-size:.95em}
 /* خانة استيراد الأسئلة الجاهزة */
-.import-box{background:var(--soft);border-radius:12px;padding:12px 13px;margin-top:6px}
-.import-box .btn{width:100%;padding:11px}
-.import-group{background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-top:12px}
-.import-group h3{margin:0 0 4px;font-size:16px}
-.import-group .hint{margin:0 0 10px}
-.import-group textarea{margin-top:10px}
-.import-group .btn{margin-top:9px}
-.import-full{border-color:var(--accent)}
+.full-import{padding:14px 0 16px;border-bottom:1px solid var(--line)}
+.full-import .btn{width:100%;padding:14px 12px;font-size:16.5px;border-radius:12px}
+.full-import .hint{margin:8px 0 0;text-align:center}
+.part-import{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.part-import .btn{padding:12px 8px;font-size:15px;border-radius:11px;text-align:center}
+.part-import .hint{grid-column:1/-1;margin:0}
+@media(max-width:420px){.part-import{grid-template-columns:1fr}}
 .import-status{font-size:13.5px;line-height:1.8;margin-top:9px;white-space:pre-wrap}
 .import-status:empty{display:none}
 .preset-row{display:flex;gap:8px;margin-top:12px}
@@ -374,6 +388,14 @@ table.cl .b{font-weight:700}
 .clMini .vision{font-size:8.5px;color:#6b7280;font-weight:800;letter-spacing:.5px}
 .clMini .vision b{color:#0e9a8b}
 .clMini .noneBox{height:100%;border:2px dashed #b9c4bf;border-radius:8px;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;color:#77827a;font-weight:800;font-size:13px}
+.cl-add{width:100%;padding:13px;font-size:16px;border-radius:12px;margin-top:10px}
+.clMini .clMiniImg{width:100%;height:100%;max-height:none;object-fit:contain;background:#fff}
+.clImgPage{position:relative;width:100%;height:100%;background:#fff;overflow:hidden}
+.clImgPage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.clBox{position:absolute;transform:translate(-50%,-50%);white-space:pre-wrap;text-align:center;line-height:1.5;max-width:92%;cursor:move;touch-action:none;padding:1px 4px;border-radius:4px}
+.clBox:hover{outline:1.6px dashed #166b4d;background:rgba(22,107,77,.08)}
+.cl-box-ctl{border:1.5px solid var(--line);border-radius:12px;padding:2px 12px 12px;margin-top:11px}
+.cl-box-ctl .fl{margin-top:9px}
 @media(max-width:560px){.cl-choice{grid-template-columns:1fr}.clMini{height:238px}.clMini table{font-size:8.5px}}
 .preset-row .btn{flex:1;padding:10px 6px}
 
@@ -408,6 +430,7 @@ table.cl .b{font-weight:700}
   </nav>
   <span class="status" id="status" role="status"></span>
   <button type="button" class="import-cancel" id="importCancel" hidden>إيقاف القراءة</button>
+  <button type="button" class="import-cancel" id="importUndo" hidden>التراجع عن آخر استيراد</button>
   <span class="spacer"></span>
   <button type="button" class="save-btn save-word" id="btnWord">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -448,6 +471,20 @@ if(window.matchMedia && window.matchMedia("(max-width:1020px)").matches) window.
 
 <div class="layout">
   <aside class="panel" id="panel">
+
+    <section class="full-import" aria-label="إضافة ملف الاختبار كاملًا">
+      <label class="btn primary" style="cursor:pointer">إضافة ملف الاختبار كاملًا
+        <input type="file" class="import-file" data-import-mode="auto" accept="image/*,.pdf,.docx,.doc,.txt,.md" multiple hidden>
+      </label>
+      <p class="hint">وورد أو PDF أو صورة أو نص — ويتوزع تلقائيًا على الترويسة وأقسام الأسئلة، وبعدها تقدرين تضيفين وتحذفين وتغيّرين الحجم واللون.</p>
+      <div class="import-status" id="importStatus" role="status"></div>
+    </section>
+
+    <details class="block" open>
+      <summary>أقسام الأسئلة</summary>
+      <p class="hint">فعّلي القسم اللي تبينه، وداخله أضيفي ملف أسئلته أو صورة من الاستديو أو الصقي الأسئلة المنسوخة — وكلها تتوزع في أماكنها. واللي ما تفعّلينه ما يظهر في الورقة.</p>
+      <div id="partsControls"></div>
+    </details>
 
     <details class="block">
       <summary>أحجام الخطوط والمربعات</summary>
@@ -496,80 +533,6 @@ if(window.matchMedia && window.matchMedia("(max-width:1020px)").matches) window.
       <label class="fl">حجم مربع الإجابة اللي تكتب فيه الطالبة ✓ أو ✗</label>
       <div class="range-row"><input type="range" id="tfBoxSize" aria-label="حجم مربع الإجابة في جدول صح وخطأ" min="20" max="56" step="1" value="30"><output id="tfBoxSizeOut"></output></div>
       <p class="hint">إذا الجدول عريض وكبير، صغّري عرضه وعرض عمود الإجابة وحجم المربع، وبيصغر معك على طول.</p>
-    </details>
-
-    <details class="block" open>
-      <summary>الأسئلة جاهزة عندي — صورة أو ملف</summary>
-      <div class="import-box">
-        <p class="hint" style="margin-top:0">تقدرين تضيفين الاختبار كاملًا مرة واحدة، أو تصوّرين كل مجموعة لحالها: الخيارات في خانة الخيارات، وصح وخطأ في خانة صح وخطأ، وهكذا. معلومات الترويسة تنتقل لخانات الترويسة، وما تنكتب مع الأسئلة، والسؤال المكرر ما ينضاف مرة ثانية.</p>
-
-        <section class="import-group import-full" aria-label="إضافة ملف الاختبار كاملًا">
-          <h3>١) ملف الاختبار كاملًا</h3>
-          <p class="hint">أضيفي ملفًا أو صورة فيها الاختبار كله، وبتتوزع الترويسة في الترويسة، وكل قسم في خانته بحسب عنوانه في الملف: اختياري، صح وخطأ، عرّفي، أجيبي.</p>
-          <label class="btn primary" style="cursor:pointer">إضافة ملف أو صورة الاختبار كاملًا
-            <input type="file" class="import-file" data-import-mode="auto" accept="image/*,.pdf,.docx,.doc,.txt,.md" multiple hidden>
-          </label>
-          <label class="fl" for="importText-auto">النص المقروء من الملف الكامل — تقدرين تعدّلينه قبل التوزيع</label>
-          <textarea id="importText-auto" rows="5" placeholder="بيظهر هنا نص الملف بعد قراءته، وتقدرين تلصقين نص الاختبار كاملًا هنا مباشرة أيضًا…"></textarea>
-          <button type="button" class="btn primary import-distribute" data-import-mode="auto">توزيع الملف الكامل على الترويسة والأقسام</button>
-        </section>
-
-        <section class="import-group" aria-label="إضافة أسئلة الخيارات فقط">
-          <h3>٢) أسئلة الخيارات فقط</h3>
-          <p class="hint">صوّري أسئلة الاختيارات لحالها أو أضيفي ملفها، وبتتوزع كلها في قسم الأسئلة الاختيارية وخيارات كل سؤال تبقى داخله.</p>
-          <label class="btn primary" style="cursor:pointer">تصوير أو إضافة أسئلة الخيارات
-            <input type="file" class="import-file" data-import-mode="mcq" accept="image/*,.pdf,.docx,.doc,.txt,.md" multiple hidden>
-          </label>
-          <label class="fl" for="importText-mcq">النص المقروء من أسئلة الخيارات — تقدرين تعدّلينه قبل التوزيع</label>
-          <textarea id="importText-mcq" rows="4" placeholder="بيظهر هنا نص أسئلة الخيارات، وتقدرين تلصقينها هنا مباشرة أيضًا…"></textarea>
-          <button type="button" class="btn primary import-distribute" data-import-mode="mcq">توزيعها في الأسئلة الاختيارية</button>
-        </section>
-
-        <section class="import-group" aria-label="إضافة أسئلة صح وخطأ فقط">
-          <h3>٣) أسئلة صح وخطأ فقط</h3>
-          <p class="hint">صوّري عبارات صح وخطأ لحالها أو أضيفي ملفها، وبتتوزع كلها في قسم صح وخطأ.</p>
-          <label class="btn primary" style="cursor:pointer">تصوير أو إضافة أسئلة صح وخطأ
-            <input type="file" class="import-file" data-import-mode="tf" accept="image/*,.pdf,.docx,.doc,.txt,.md" multiple hidden>
-          </label>
-          <label class="fl" for="importText-tf">النص المقروء من أسئلة صح وخطأ — تقدرين تعدّلينه قبل التوزيع</label>
-          <textarea id="importText-tf" rows="4" placeholder="بيظهر هنا نص عبارات صح وخطأ، وتقدرين تلصقينها هنا مباشرة أيضًا…"></textarea>
-          <button type="button" class="btn primary import-distribute" data-import-mode="tf">توزيعها في صح وخطأ</button>
-        </section>
-
-        <section class="import-group" aria-label="إضافة أسئلة عرّفي فقط">
-          <h3>٤) أسئلة عرّفي فقط</h3>
-          <p class="hint">صوّري أسئلة عرّفي لحالها أو أضيفي ملفها، وبتتوزع كلها في قسم عرّفي.</p>
-          <label class="btn primary" style="cursor:pointer">تصوير أو إضافة أسئلة عرّفي
-            <input type="file" class="import-file" data-import-mode="define" accept="image/*,.pdf,.docx,.doc,.txt,.md" multiple hidden>
-          </label>
-          <label class="fl" for="importText-define">النص المقروء من أسئلة عرّفي — تقدرين تعدّلينه قبل التوزيع</label>
-          <textarea id="importText-define" rows="4" placeholder="بيظهر هنا نص أسئلة عرّفي، وتقدرين تلصقينها هنا مباشرة أيضًا…"></textarea>
-          <button type="button" class="btn primary import-distribute" data-import-mode="define">توزيعها في عرّفي</button>
-        </section>
-
-        <section class="import-group" aria-label="إضافة أسئلة أجيبي فقط">
-          <h3>٥) أسئلة أجيبي فقط</h3>
-          <p class="hint">صوّري أسئلة أجيبي لحالها أو أضيفي ملفها، وبتتوزع كلها في قسم أجيبي على السؤال التالي.</p>
-          <label class="btn primary" style="cursor:pointer">تصوير أو إضافة أسئلة أجيبي
-            <input type="file" class="import-file" data-import-mode="open" accept="image/*,.pdf,.docx,.doc,.txt,.md" multiple hidden>
-          </label>
-          <label class="fl" for="importText-open">النص المقروء من أسئلة أجيبي — تقدرين تعدّلينه قبل التوزيع</label>
-          <textarea id="importText-open" rows="4" placeholder="بيظهر هنا نص أسئلة أجيبي، وتقدرين تلصقينها هنا مباشرة أيضًا…"></textarea>
-          <button type="button" class="btn primary import-distribute" data-import-mode="open">توزيعها في أجيبي</button>
-        </section>
-
-        <div class="import-status" id="importStatus" role="status"></div>
-        <div class="preset-row">
-          <button type="button" class="btn danger" id="importUndo" hidden>التراجع عن آخر استيراد</button>
-        </div>
-        <p class="hint">قراءة الصور تتم داخل متصفحك، وقد تخطئ في بعض الكلمات أو الرموز — النص يظهر في خانته قبل التوزيع وبعده، وتقدرين تعدّلينه ثم توزّعينه من جديد دون تكرار الأسئلة اللي انضافت.</p>
-      </div>
-    </details>
-
-    <details class="block" open>
-      <summary>أقسام الأسئلة</summary>
-      <p class="hint">فعّلي الأقسام اللي تبينها فقط — اللي ما تفعّلينه ما يظهر في الورقة. داخل كل قسم اكتبي الأسئلة واحدًا واحدًا، أو الصقيها كلها مرة واحدة وبتترتب تلقائيًا.</p>
-      <div id="partsControls"></div>
     </details>
 
     <details class="block">
@@ -640,9 +603,13 @@ if(window.matchMedia && window.matchMedia("(max-width:1020px)").matches) window.
 
     <details class="block" open>
       <summary>صفحة الكليشة</summary>
-      <p class="hint">صفحة كليشة كاملة تصير هي الصفحة الأولى إذا فعّلتِها، وإذا ألغيتِها ما تُضاف للاختبار ولا للحفظ. اختاري النموذج بعد رؤية شكله، وكل بياناته قابلة للتعديل من الخانات تحت، واللي تتركينه فارغًا يظهر بنقاط تكتب فيها الطالبة أو تُعبّأ يدويًا.</p>
+      <p class="hint">صفحة كليشة كاملة تصير هي الصفحة الأولى إذا فعّلتِها، وإذا ألغيتِها ما تُضاف للاختبار ولا للحفظ. اختاري النموذج بعد رؤية شكله، وكل بياناته قابلة للتعديل من الخانات تحت، واللي تتركينه فارغًا يظهر بنقاط تكتب فيها الطالبة أو تُعبّأ يدويًا. وإذا عندك شكل كليشة ثاني غير النماذج المضافة، أضيفيه من الاستديو وبيظهر مع النماذج، وتختارينه وتعبّين بياناته فوقه وتعدّلينها.</p>
       <label class="check"><input type="checkbox" id="clicheOn" checked> تفعيل صفحة الكليشة كصفحة أولى</label>
       <div class="cl-choice" id="clicheGrid"></div>
+      <label class="btn primary cl-add" style="cursor:pointer">+ إضافة نموذج كليشة من عندي — صورة أو ملف من الاستديو
+        <input type="file" id="clicheFile" accept="image/*,.pdf" hidden>
+      </label>
+      <input type="file" id="clicheReplaceFile" accept="image/*,.pdf" hidden>
       <div id="clicheColors">
         <div class="color-custom">
           <input type="color" id="clicheBand" value="#ffffff" aria-label="لون خلفية جداول الكليشة">
@@ -657,9 +624,9 @@ if(window.matchMedia && window.matchMedia("(max-width:1020px)").matches) window.
       <div id="clicheFields"></div>
     </details>
 
-    <details class="block">
-      <summary>نموذج الصفحة والألوان</summary>
-      <p class="hint">تسعة نماذج رسمية مناسبة لاختبارات الطالبات، أولها النموذج الأصفر مثل ملفك بالضبط. اختاري النموذج ثم عدّلي اللون كما تشائين.</p>
+    <details class="block" open>
+      <summary>قوالب الاختبار والألوان</summary>
+      <p class="hint">ثمانية قوالب رسمية مختلفة الشكل فعلًا: الأصفر الأساسي مثل ملفك، وسبعة غيره من أشكال اختبارات المدارس الرسمية — ترويسة ثلاثية وجداول درجات وعناوين أقسام مظللة. اختاري القالب ثم عدّلي اللون والحجم كما تشائين.</p>
       <div class="tpl-grid" id="tplGrid"></div>
       <label class="fl">لون الاختبار</label>
       <div class="palettes" id="palettes"></div>
@@ -747,15 +714,14 @@ function makePart(def){
 }
 
 var TEMPLATES = [
-  {id:"yellow",  name:"الأصفر — مثل ملفك", desc:"إطار أسود وعناوين صفراء وجدول صح وخطأ", color:"#1a1a1a"},
-  {id:"classic", name:"كلاسيكي", desc:"ترويسة رسمية وجداول أسئلة", color:"#166b4d"},
-  {id:"simple",  name:"رسمي بسيط", desc:"خطوط نظيفة دون أي زخرفة", color:"#374151"},
-  {id:"wave",    name:"موجي هادئ", desc:"موجة خفيفة أعلى الصفحة", color:"#166b4d"},
-  {id:"frame",   name:"إطار رسمي", desc:"إطار رفيع حول الصفحة كلها", color:"#5b4a2f"},
-  {id:"shaded",  name:"جداول مظللة", desc:"عناوين وأسئلة بخلفيات فاتحة", color:"#1b4f8a"},
-  {id:"ministry",name:"أخضر الوزارة", desc:"ترويسة خضراء بلمسة ذهبية", color:"#0d5c3f"},
-  {id:"navy",    name:"كحلي رسمي", desc:"عناوين كحلية وأرقام دائرية", color:"#1b3a5c"},
-  {id:"boxes",   name:"مربعات أسئلة", desc:"كل سؤال داخل مربع مستقل", color:"#6d2e46"}
+  {id:"yellow",  name:"الأصفر الأساسي — مثل ملفك", desc:"إطار أسود وعناوين صفراء وجداول أسئلة", color:"#1a1a1a"},
+  {id:"classic", name:"رسمي كلاسيكي", desc:"ترويسة ثلاثية بخط مزدوج وعنوان قسم مؤطر", color:"#166b4d"},
+  {id:"simple",  name:"رسمي بسيط", desc:"خطوط رفيعة نظيفة دون أي تظليل", color:"#374151"},
+  {id:"frame",   name:"إطار مزدوج", desc:"إطار حول الصفحة كلها وعناوين في الوسط", color:"#5b4a2f"},
+  {id:"shaded",  name:"عناوين مظللة", desc:"شريط عنوان ملوّن وأسئلة بخلفيات فاتحة", color:"#1b4f8a"},
+  {id:"ministry",name:"أخضر الوزارة", desc:"ترويسة خضراء كاملة بلمسة ذهبية", color:"#0d5c3f"},
+  {id:"navy",    name:"كحلي مرقّم", desc:"عناوين كحلية وأرقام وخيارات دائرية", color:"#1b3a5c"},
+  {id:"boxes",   name:"مربعات أسئلة", desc:"كل سؤال داخل مربع مستقل مستدير", color:"#6d2e46"}
 ];
 var PALETTES = [
   {name:"أخضر وزاري", c:"#166b4d"},{name:"كحلي", c:"#1b3a5c"},{name:"أزرق رسمي", c:"#1b4f8a"},
@@ -764,7 +730,7 @@ var PALETTES = [
 ];
 
 var state = {
-  tpl:"classic", color:"#166b4d",
+  tpl:"yellow", color:"#1a1a1a",
   font:"'Amiri',serif", fontSize:16.5, lineHeight:1.95, pad:44,
   /* المساحات والتباعد — الافتراضي مضغوط مثل ملف المعلمة */
   gapMcq:3, gapQ:5, headGap:5, gapSec:14,
@@ -779,6 +745,8 @@ var state = {
   logo:null, logoShow:true, logoOff:false, logoSize:92,
   /* صفحة الكليشة: تفعيلها وإلغاؤها، ونموذجها وألوانها، وكل بياناتها قابلة للتعديل */
   clicheOn:true, clicheModel:"m1", clicheColor:null, clicheAccent:null,
+  /* نماذج كليشة تضيفها المعلمة من عندها كصورة/ملف، وتعبّي بياناتها فوقها */
+  customCliches:[],
   cliche:{school:"",subject:"",className:"",time:"",term:"",round:"",region:"",year:"",
           examTitle:"",day:"",date:"",total:"",
           phrase:"استعيني بالمولى وتوكلي عليه ثم أجيبي عن الأسئلة التالية",
@@ -1014,7 +982,9 @@ var MINISTRY_LOGO="data:image/png;base64,"
   +"70G8g89dAzdXXbAiyLHcLXDwYB7HxzIxrLsEriia0927A1p4HIMbmIwWWFZubMe7nd0pcNMiyTS6YOINq+8SuAosyDi3r8HEu3neKXB4uoxfer"
   +"gY78J650yl+GoXzyfEdvIOOieg/BpjunPgXihKbCXvqsbFEoOLwcVy2/L/Ae4skKjI/a6kAAAAAElFTkSuQmCC";
 function effectiveLogo(){ return state.logoOff ? null : (state.logo || MINISTRY_LOGO); }
-function clicheVisible(){ return state.clicheOn && ["m1","m2","m3"].indexOf(state.clicheModel)>=0; }
+function customClicheById(id){ return (state.customCliches||[]).filter(function(x){return x.id===id;})[0]||null; }
+function currentCustomCliche(){ return customClicheById(state.clicheModel); }
+function clicheVisible(){ return state.clicheOn && (["m1","m2","m3"].indexOf(state.clicheModel)>=0 || !!currentCustomCliche()); }
 function clicheColors(){ return {band:state.clicheColor||(state.clicheModel==="m2"?"#dbe5f1":state.clicheModel==="m3"?"#e7e7e7":"#ffffff"), accent:state.clicheAccent||"#111111"}; }
 /* الدرجة الكلية داخل الكليشة: من خانة الكليشة إن كُتبت، وإلا من درجة الترويسة */
 function clicheTotal(){ var t=String(state.cliche.total||"").trim(); if(t) return t;
@@ -1046,11 +1016,6 @@ function emblemSVG(size,color){
     +'<path d="M50 30 L50 70" stroke="'+color+'" stroke-width="2.2"/>'
     +'<path d="M31 34 C37 32 43 33 47 36 M31 44 C37 42 43 43 47 46 M53 36 C57 33 63 32 69 34 M53 46 C57 43 63 42 69 44" fill="none" stroke="'+color+'" stroke-width="1.7" stroke-linecap="round"/>'
     +'<path d="M50 12 L50 18 M34 16 L37 21 M66 16 L63 21" stroke="'+color+'" stroke-width="2.2" stroke-linecap="round"/></svg>';
-}
-function waveSVG(color){
-  return '<svg class="wave-svg" viewBox="0 0 794 64" preserveAspectRatio="none" aria-hidden="true">'
-    +'<path d="M0 0 L794 0 L794 18 C620 58 470 8 320 34 C190 56 70 44 0 26 Z" fill="'+color+'" opacity="0.16"/>'
-    +'<path d="M0 0 L794 0 L794 8 C620 44 470 2 320 24 C190 43 70 34 0 16 Z" fill="'+color+'" opacity="0.32"/></svg>';
 }
 function fieldHTML(k,cls){
   var f = state.fields[k];
@@ -1161,7 +1126,7 @@ function paginate(blocks){
     pagesEl.appendChild(label); labels.push(label);
     page = document.createElement("div");
     page.className = "sheet"; page.dataset.tpl = state.tpl;
-    if(state.tpl === "wave") page.innerHTML = waveSVG(state.color);
+    
     pagesEl.appendChild(page); placed = [];
   }
   function limitPx(){
@@ -1419,7 +1384,7 @@ function clichePageHTML(){
     +'</table>'
     +(String(c.phrase||"").trim()?'<div class="clPhrase">'+esc(c.phrase)+'</div>':"")
     +'<div class="clPageNum">١</div></div>';
-  }else{
+  }else if(state.clicheModel==="m3"){
     inner='<div class="clFrame double">'
     +'<table class="cl"><colgroup><col style="width:34%"><col style="width:32%"><col style="width:34%"></colgroup>'
     +'<tr><td style="line-height:1.95"><div class="b">المملكة العربية السعودية</div><div>وزارة التعليم</div>'
@@ -1450,6 +1415,16 @@ function clichePageHTML(){
     +'<tr style="height:52px"><td class="sh b">المجموع الكلي</td><td class="b">'+clVal(total,"........")+'</td><td colspan="5"></td></tr>'
     +'</table>'
     +'<div class="clSpacer"></div><div class="clPageNum">١</div></div>';
+  }else if(currentCustomCliche()){
+    /* نموذج المعلمة المضاف من عندها: صورته كاملة، وخانات بياناتها فوقه في أماكنها */
+    var cu=currentCustomCliche();
+    inner='<div class="clImgPage"><img src="'+cu.image+'" alt="نموذج الكليشة المضاف">'
+      +(cu.boxes||[]).map(function(b,i){
+        return '<div class="clBox" data-clbox-idx="'+i+'" title="اسحبي الخانة لمكانها" style="left:'+b.x+'%;top:'+b.y
+          +'%;font-size:'+b.size+'px;font-weight:'+(b.bold?"700":"400")+';color:'+(b.color||"#111111")+'">'
+          +esc(b.text||"")+'</div>';
+      }).join("")
+      +'</div>';
   }
   return inner;
 }
@@ -1482,6 +1457,8 @@ function clMiniHtml(model){
       +'<tr style="height:24px"><td class="sh">السؤال (٢)</td><td></td><td></td></tr>'
       +'<tr style="height:24px"><td class="sh">المجموع</td><td></td><td></td></tr></table>'
       +'<div class="phrase">استعيني بالمولى وتوكلي عليه ثم أجيبي عن الأسئلة التالية</div>';
+  }else if(customClicheById(model)){
+    inner='<img class="clMiniImg" src="'+customClicheById(model).image+'" alt="">';
   }else{
     inner='<table><tr><td style="width:33%"><b>المملكة العربية السعودية</b><br>وزارة التعليم<br>إدارة التعليم بمنطقة ......<br>........................</td>'
       +'<td>'+logoImg+'<div class="vision">رؤية <b>VISION</b> 2030</div></td>'
@@ -1505,14 +1482,19 @@ var CLICHE_MODELS=[
 ];
 function renderClicheControls(){
   $("clicheOn").checked=state.clicheOn && state.clicheModel!=="none";
-  $("clicheGrid").innerHTML=CLICHE_MODELS.map(function(m){
+  var models=CLICHE_MODELS.slice(0,3)
+    .concat((state.customCliches||[]).map(function(cu){
+      return {id:cu.id,name:cu.name||"نموذجي المضاف",desc:"نموذجك المضاف من الاستديو — عبّي بياناته فوقه"};
+    }))
+    .concat(CLICHE_MODELS.slice(3));
+  $("clicheGrid").innerHTML=models.map(function(m){
     var on=state.clicheModel===m.id && (m.id==="none" ? !state.clicheOn : state.clicheOn);
     return '<button type="button" class="tpl'+(on?" on":"")+'" data-cl="'+m.id+'" aria-pressed="'+on+'">'
       +clMiniHtml(m.id)+'<div class="name">'+m.name+'</div><div class="desc">'+m.desc+'</div></button>';
   }).join("");
   var cc=clicheColors();
   $("clicheBand").value=cc.band; $("clicheAccent").value=cc.accent;
-  $("clicheColors").style.display=(state.clicheOn&&state.clicheModel!=="none")?"":"none";
+  $("clicheColors").style.display=(state.clicheOn&&state.clicheModel!=="none"&&!currentCustomCliche())?"":"none";
   var c=state.cliche;
   function fld(key,label,ph){
     return '<div><label class="fl" for="cl-'+key+'">'+label+'</label>'
@@ -1521,7 +1503,31 @@ function renderClicheControls(){
   var h="";
   if(state.clicheModel!=="none"){
     h+='<p class="ctl-sub">بيانات الكليشة — كلها قابلة للتعديل</p>';
-    if(state.clicheModel==="m1"){
+    if(currentCustomCliche()){
+      var cu=currentCustomCliche();
+      h+='<p class="hint">هذا نموذجك المضاف. اكتبي بياناته في الخانات تحت، وكل خانة تظهر فوق صورتك في المعاينة — اسحبيها بيدك لمكانها الصحيح فوق الفراغ، أو حرّكيها بالأشرطة. وتقدرين تضيفين خانات جديدة أو تحذفين أي خانة.</p>'
+        +'<label class="fl" for="cl-custom-name">اسم النموذج</label>'
+        +'<input type="text" id="cl-custom-name" data-clcustom="name" value="'+esc(cu.name||"")+'" placeholder="مثال: كليشة مدرستي">'
+        +(cu.boxes||[]).map(function(b,i){
+          return '<div class="cl-box-ctl">'
+            +'<label class="fl" for="cl-box-'+i+'">خانة بيانات '+(i+1)+'</label>'
+            +'<input type="text" id="cl-box-'+i+'" data-clbox="'+i+'" data-clboxfield="text" value="'+esc(b.text||"")+'" placeholder="اكتبي البيانات هنا، مثال: المادة: الفيزياء">'
+            +'<label class="fl">مكانها يمينًا ويسارًا</label>'
+            +'<div class="range-row"><input type="range" min="2" max="98" step="0.5" value="'+b.x+'" data-clbox="'+i+'" data-clboxfield="x" aria-label="مكان الخانة يمينًا ويسارًا"><output>'+Math.round(b.x)+'%</output></div>'
+            +'<label class="fl">مكانها فوقًا وتحتًا</label>'
+            +'<div class="range-row"><input type="range" min="1" max="99" step="0.5" value="'+b.y+'" data-clbox="'+i+'" data-clboxfield="y" aria-label="مكان الخانة فوقًا وتحتًا"><output>'+Math.round(b.y)+'%</output></div>'
+            +'<label class="fl">حجم خطها</label>'
+            +'<div class="range-row"><input type="range" min="11" max="40" step="1" value="'+b.size+'" data-clbox="'+i+'" data-clboxfield="size" aria-label="حجم خط الخانة"><output>'+b.size+'</output></div>'
+            +'<div class="row" style="align-items:center;margin-top:6px">'
+            +'<label class="check" style="flex:1"><input type="checkbox" data-clbox="'+i+'" data-clboxfield="bold"'+(b.bold?" checked":"")+'> خط عريض</label>'
+            +'<input type="color" value="'+(b.color||"#111111")+'" data-clbox="'+i+'" data-clboxfield="color" aria-label="لون خط الخانة" style="flex:0 0 52px">'
+            +'<button type="button" class="btn danger small" data-cldelbox="'+i+'" style="flex:0 0 auto">حذف الخانة</button>'
+            +'</div></div>';
+        }).join("")
+        +'<button type="button" class="btn primary cl-add" data-claddbox="1">+ إضافة خانة بيانات جديدة فوق النموذج</button>'
+        +'<div class="preset-row"><button type="button" class="btn" data-clreplace="1">استبدال صورة النموذج</button>'
+        +'<button type="button" class="btn danger" data-cldelmodel="1">حذف هذا النموذج</button></div>';
+    }else if(state.clicheModel==="m1"){
       h+='<div class="row">'+fld("region","إدارة التعليم بمنطقة","اسم المنطقة")+fld("school","اسم المدرسة","اسم المدرسة")+'</div>'
         +'<div class="row">'+fld("subject","المادة","المادة")+fld("className","الصف","الصف")+'</div>'
         +'<div class="row">'+fld("time","الزمن","مثال: حصة دراسية")+fld("term","الفصل الدراسي","مثال: الثاني")+'</div>'
@@ -1568,7 +1574,6 @@ function miniHTML(t){
   if(t.id==="yellow") m='<i style="inset:3px;background:none;border:1.8px solid #111;height:auto"></i><i style="top:8px;right:8px;width:36%;height:5px;background:#888"></i><i style="top:8px;left:8px;width:30%;height:5px;background:#888"></i><i style="top:19px;right:8px;width:58%;height:8px;background:#fff3a6;border:1px solid #111"></i><i style="top:19px;left:8px;width:16%;height:8px;background:#fff3a6;border:1px solid #111"></i><i style="top:32px;right:8px;left:8px;height:9px;background:#f2f2f2;border:1px solid #111"></i>';
   else if(t.id==="classic") m='<i style="top:6px;right:8px;width:34%;height:5px;background:'+c+'"></i><i style="top:6px;left:8px;width:30%;height:5px"></i><i style="top:17px;right:8px;left:8px;height:8px;background:'+c+'33;border:1px solid '+c+'"></i><i style="top:31px;right:8px;width:70%;height:4px"></i>';
   else if(t.id==="simple") m='<i style="top:8px;right:30%;width:40%;height:5px"></i><i style="top:19px;right:8px;left:8px;height:2px;background:'+c+'"></i><i style="top:28px;right:8px;width:78%;height:4px"></i><i style="top:37px;right:8px;width:60%;height:4px"></i>';
-  else if(t.id==="wave") m='<i style="top:0;right:0;left:0;height:13px;border-radius:0 0 50% 50%;background:'+c+'55"></i><i style="top:20px;right:8px;width:55%;height:8px;border-radius:99px;background:'+c+'33"></i><i style="top:34px;right:8px;width:72%;height:4px"></i>';
   else if(t.id==="frame") m='<i style="inset:4px;background:none;border:2px solid '+c+';height:auto"></i><i style="top:12px;right:22%;width:56%;height:5px"></i><i style="top:24px;right:14px;left:14px;height:2px;background:'+c+'"></i><i style="top:32px;right:14px;width:62%;height:4px"></i>';
   else if(t.id==="shaded") m='<i style="top:6px;right:8px;left:8px;height:9px;background:'+c+'"></i><i style="top:19px;right:8px;left:8px;height:9px;background:#eee"></i><i style="top:32px;right:8px;left:8px;height:9px;background:'+c+'2b"></i>';
   else if(t.id==="ministry") m='<i style="top:0;right:0;left:0;height:17px;border-radius:0;background:'+c+'"></i><i style="top:17px;right:0;left:0;height:3px;border-radius:0;background:#c9a227"></i><i style="top:27px;right:8px;width:66%;height:4px"></i><i style="top:36px;right:8px;width:50%;height:4px"></i>';
@@ -1885,6 +1890,15 @@ function questionControls(part,q,idx){
 }
 function partBodyHTML(part){
   var h = '<div class="part-body">';
+  h += '<div class="part-import">'
+     + '<label class="btn primary" style="cursor:pointer">إضافة ملف أسئلة هذا القسم'
+     + '<input type="file" class="import-file" data-import-mode="'+part.type+'" accept=".pdf,.docx,.doc,.txt,.md" multiple hidden></label>'
+     + '<label class="btn primary" style="cursor:pointer">إضافة صورة من الاستديو'
+     + '<input type="file" class="import-file" data-import-mode="'+part.type+'" accept="image/*" multiple hidden></label>'
+     + '<p class="hint">الملف أو الصورة أو اللصق تحتها — كلها تتوزع في قسم «'+esc(part.name)+'» وحده'
+     + (part.type==="mcq" ? '، والخيارات تبقى داخل سؤالها' : '')
+     + '. قراءة الصورة قد تخطئ في كلمة أو رمز، فراجعي الأسئلة بعد توزيعها وعدّليها من خاناتها.</p>'
+     + '</div>';
   h += '<label class="fl">صياغة عنوان القسم في الورقة</label>'
      + '<input type="text" data-act="ptitle" data-part="'+part.id+'" value="'+esc(part.title)+'" aria-label="صياغة عنوان القسم">';
   if(part.titleHint) h += '<p class="hint" style="margin:5px 0 0">'+esc(part.titleHint)+'</p>';
@@ -1906,7 +1920,7 @@ function partBodyHTML(part){
        + '<div class="range-row"><input type="range" min="0" max="14" step="1" value="'+part.lines+'" data-act="plines" data-part="'+part.id+'"><output>'+ar(part.lines)+'</output></div>';
   }
   h += '<div class="paste-box">'
-     + '<label class="fl" style="margin-top:0">لصق جماعي — الصقي كل الأسئلة مرة واحدة</label>'
+     + '<label class="fl" style="margin-top:0">أو الصقي الأسئلة المنسوخة — تتوزع كاملة تلقائيًا</label>'
      + '<textarea rows="4" data-paste="'+part.id+'" placeholder="'+esc(part.pastePh)+'">'+esc(part.pasteDraft)+'</textarea>'
      + '<button type="button" class="btn primary" data-act="pastebtn" data-part="'+part.id+'">ترتيب الملصق وإضافته</button>'
      + '<p class="hint">'+esc(part.pasteHint)+'</p></div>';
@@ -2000,7 +2014,7 @@ $("partsControls").addEventListener("change",function(e){
   if(act==="toggle"){
     part.enabled=t.checked; refresh();
     setStatus(part.enabled
-      ? "تم تفعيل قسم «"+part.name+"» — اكتبي الأسئلة أو الصقيها كلها مرة واحدة."
+      ? "تم تفعيل قسم «"+part.name+"» — أضيفي ملفه أو صورته أو الصقي أسئلته."
       : "تم إيقاف قسم «"+part.name+"» ولن يظهر في الورقة.");
   }
   else if(act==="pnumbered"){ part.numbered=t.checked; renderPreview(); }
@@ -3107,6 +3121,9 @@ function wordHTML(){
         +hrow("السؤال (١)","","")+hrow("السؤال (٢)","","")+hrow("السؤال (٣)","","")
         +hrow("المجموع","",blank(clTotal)));
       if(String(cl.phrase||"").trim()) h+=p(cl.phrase,"font-weight:bold;text-align:center;margin-top:48pt;");
+    }else if(currentCustomCliche()){
+      var cuW=currentCustomCliche();
+      h+='<p align="center" style="margin:0;"><img src="'+(cuW.composite||cuW.image)+'" width="680"></p>';
     }else{
       h+=ct('<tr><td width="34%" style="border:1.2pt solid '+cc.accent+';vertical-align:middle;">'
           +p("المملكة العربية السعودية","font-weight:bold;text-align:center;")+p("وزارة التعليم","text-align:center;")
@@ -3165,9 +3182,12 @@ function wordHTML(){
         +'<td align="center" width="20%" bgcolor="#fff9c4" style="border:1.2pt solid #111;background:#fff9c4;padding:'+titlePadPt+'pt 10pt;">'+p("الدرجة: "+(part.mark.trim()||"...."),"font-weight:bold;font-size:"+Math.round(titlePt*0.95)+"pt;")+'</td>'
         +'</tr></table>';
     } else if(title || part.mark.trim()){
-      h+='<table dir="rtl" width="100%" cellpadding="0" cellspacing="0" style="margin-top:'+Math.round(state.gapSec*0.75)+'pt;border:1.2pt solid '+c+';background:#f7f7f7;"><tr>'
-        +'<td style="padding:'+titlePadPt+'pt 10pt;">'+p(title,"font-weight:bold;font-size:"+titlePt+"pt;")+'</td>'
-        +(part.mark.trim()?'<td align="left" width="24%" style="padding:'+titlePadPt+'pt 10pt;">'+p("الدرجة: "+part.mark.trim(),"font-weight:bold;font-size:"+Math.round(titlePt*0.95)+"pt;")+'</td>':"")
+      var solidW=(state.tpl==="shaded"||state.tpl==="ministry"||state.tpl==="navy");
+      var shadeW=solidW?c:(state.tpl==="simple"||state.tpl==="frame"?"#ffffff":mixWhite(c,0.10));
+      var colorW=solidW?"color:#ffffff;":"";
+      h+='<table dir="rtl" width="100%" cellpadding="0" cellspacing="0" bgcolor="'+shadeW+'" style="margin-top:'+Math.round(state.gapSec*0.75)+'pt;border:1.2pt solid '+c+';background:'+shadeW+';"><tr>'
+        +'<td style="padding:'+titlePadPt+'pt 10pt;">'+p(title,"font-weight:bold;font-size:"+titlePt+"pt;"+colorW+(state.tpl==="frame"?"text-align:center;":""))+'</td>'
+        +(part.mark.trim()?'<td align="left" width="24%" style="padding:'+titlePadPt+'pt 10pt;">'+p("الدرجة: "+part.mark.trim(),"font-weight:bold;font-size:"+Math.round(titlePt*0.95)+"pt;"+colorW)+'</td>':"")
         +'</tr></table>';
     }
     if(part.type==="tf" && part.questions.length){
@@ -3465,6 +3485,9 @@ function docxBlob(){
         body+=spacer(60);
         body+=textPara(cl.phrase,{pt:15,bold:true,align:"center"});
       }
+    }else if(currentCustomCliche()){
+      var cuD=currentCustomCliche();
+      body+=para(imgRun(cuD.composite||cuD.image,500),{align:"center",after:0});
     }else{
       body+=table([[
         C(P("المملكة العربية السعودية",14,true,true)+P("وزارة التعليم",13,true,true)
@@ -3536,10 +3559,14 @@ function docxBlob(){
         [CONTENT_W*0.8,CONTENT_W*0.2],{borders:{all:{sz:10,color:"#111111"}}});
     } else if(title || part.mark.trim()){
       body+=spacer(state.gapSec*0.75);
+      /* شكل عنوان القسم في الوورد يتبع القالب: مظلّل كامل، أو فاتح، أو بلا تظليل */
+      var solidTitle=(state.tpl==="shaded"||state.tpl==="ministry"||state.tpl==="navy");
+      var titleShade=solidTitle?state.color:(state.tpl==="simple"||state.tpl==="frame"?null:mixWhite(state.color,0.10));
+      var titleColor=solidTitle?"#ffffff":"#141414";
       var tCols=part.mark.trim()?[CONTENT_W*0.76,CONTENT_W*0.24]:[CONTENT_W];
-      var tRow=[cell(textPara(title,{bold:true,pt:titlePt,after:0}),{w:tCols[0],shade:"#f7f7f7",padY:titlePad})];
-      if(part.mark.trim()) tRow.push(cell(textPara("الدرجة: "+part.mark.trim(),{bold:true,pt:Math.round(titlePt*0.95),align:"left",after:0}),{w:tCols[1],shade:"#f7f7f7",padY:titlePad}));
-      body+=table([tRow],tCols,{borders:{all:{sz:10,color:"#"+c}}});
+      var tRow=[cell(textPara(title,{bold:true,pt:titlePt,after:0,color:titleColor,align:state.tpl==="frame"?"center":"right"}),{w:tCols[0],shade:titleShade,padY:titlePad})];
+      if(part.mark.trim()) tRow.push(cell(textPara("الدرجة: "+part.mark.trim(),{bold:true,pt:Math.round(titlePt*0.95),align:"left",after:0,color:titleColor}),{w:tCols[1],shade:titleShade,padY:titlePad}));
+      body+=table([tRow],tCols,{borders:state.tpl==="simple"?{bottom:{sz:10,color:"#"+c}}:{all:{sz:10,color:"#"+c}}});
     }
     if(part.type==="tf" && part.questions.length){
       var tfThPt=Math.max(8,Math.round(state.fontSize*0.95*partScale(part)));
@@ -3573,7 +3600,7 @@ function docxBlob(){
         cols=Math.max(1,cols);
         var bc=state.tblColorMode==="theme"?"#"+c:"#1a1a1a";
         var bwSz=Math.max(4,Math.round(state.tblBW*0.75*8));
-        var shade=state.qRowShade?"#f2f2f2":"#ffffff";
+        var shade=!state.qRowShade?"#ffffff":(state.tpl==="yellow"?"#f2f2f2":(state.tpl==="simple"||state.tpl==="boxes"?"#ffffff":mixWhite(state.color,0.09)));
         var colW=CONTENT_W*(state.mcqTableW||100)/100/cols;
         var hasImgs=q.imgs&&q.imgs.length>0;
         var imgCols=(hasImgs&&cols>1)?(cols>=4?2:1):0;
@@ -4236,6 +4263,11 @@ function appendImported(part,items,headerText){
     .replace(/الاتي/g,"الآتي").replace(/ياتي/g,"يأتي")
     .replace(/(^|\s)اجيبي/g,"$1أجيبي").replace(/(^|\s)عرفي/g,"$1عرّفي")
     .replace(/صح او خطا/g,"صح أو خطأ").replace(/كل عباره/g,"كل عبارة");
+  if(headerText){
+    var markMatch=headerText.match(/الدرجة\s*[:：]?\s*([0-9٠-٩]+\s*(?:درجات|درجة)?)/);
+    if(markMatch && !part.mark.trim()) part.mark=markMatch[1].trim();
+    headerText=headerText.replace(/\s*الدرجة\s*[:：]?\s*[0-9٠-٩.ـ…_]*\s*(?:درجات|درجة)?\s*$/,"").trim();
+  }
   if(headerText && headerText.length>3 && part.questions.length===0
      && !/^(?:الأسئلة الاختيارية|صح وخطأ|عرّفي|عرفي|أجيبي على السؤال التالي)$/.test(headerText))
     part.title=headerText;
@@ -4268,7 +4300,7 @@ function takeImportSnapshot(){
 function distributeImported(text,mode){
   mode=mode||"auto";
   if(!text || !text.trim()){
-    importMsg("ما فيه نص لتوزيعه — أضيفي صورة أو ملفًا أولًا، أو الصقي النص في خانته.");
+    importMsg("ما فيه نص لتوزيعه — أضيفي ملفًا أو صورة، أو الصقي الأسئلة المنسوخة داخل قسمها.");
     return;
   }
   takeImportSnapshot();
@@ -4315,7 +4347,7 @@ function distributeImported(text,mode){
     report.push("وما انضاف "+countLabel(duplicates)+" مكرر");
   if(!report.length){
     importSnapshot=null;
-    importMsg("لم أجد أسئلة واضحة في النص — راجعي النص المقروء في خانته وعدّليه، أو جرّبي تصوير المجموعة لحالها في خانتها.");
+    importMsg("لم أجد أسئلة واضحة — جرّبي صورة أوضح وأقرب للمجموعة وحدها داخل قسمها، أو الصقي الأسئلة المنسوخة في قسمها.");
     return;
   }
   var missingOpts = 0;
@@ -4333,7 +4365,7 @@ function distributeImported(text,mode){
 function setImportBusy(busy){
   importBusy=busy;
   $("importCancel").hidden=!busy;
-  Array.prototype.forEach.call(document.querySelectorAll(".import-file,.import-distribute"),function(el){
+  Array.prototype.forEach.call(document.querySelectorAll(".import-file"),function(el){
     el.disabled=busy;
   });
 }
@@ -4346,65 +4378,56 @@ $("importCancel").addEventListener("click",function(){
   resetOcrWorker();
   importMsg(err.message);
 });
-Array.prototype.forEach.call(document.querySelectorAll(".import-file"),function(input){
-  /* يبدأ تجهيز قارئ الصور من لحظة الضغط على الخانة، أثناء التصوير أو
-     اختيار الصورة، فلا يبدأ الانتظار كله بعد اختيارها */
-  input.addEventListener("click",function(){
-    if(!importBusy) ensureOcrWorker().catch(function(){});
+/* أزرار الإضافة داخل الأقسام تُرسم من جديد مع كل تحديث، فالربط بالتفويض على الصفحة كلها */
+document.addEventListener("click",function(e){
+  var input=e.target.closest ? e.target.closest(".import-file") : null;
+  /* يبدأ تجهيز قارئ الصور من لحظة الضغط على الخانة، أثناء اختيار الصورة من الاستديو */
+  if(input && !importBusy) ensureOcrWorker().catch(function(){});
+});
+document.addEventListener("change",function(e){
+  var input=e.target;
+  if(!input.classList || !input.classList.contains("import-file")) return;
+  var mode=input.dataset.importMode||"auto";
+  var files=Array.prototype.slice.call(input.files||[]);
+  input.value="";
+  if(!files.length || importBusy) return;
+  var oldDoc = files.filter(function(f){ return /\.doc$/i.test(f.name||""); });
+  if(oldDoc.length && files.length===1){
+    importMsg("هذا ملف وورد قديم بصيغة .doc وما أقدر أقرأه مباشرة — افتحيه في الوورد واحفظيه بصيغة .docx أو PDF، ثم أضيفيه من جديد وبيتوزع.");
+    return;
+  }
+  importCancelled=false;
+  setImportBusy(true);
+  importMsg("جارٍ قراءة "+(files.length===1?"الملف":"الملفات")+" وتوزيعها تلقائيًا…");
+  var texts=[], chain=Promise.resolve(), failed=[];
+  files.forEach(function(file,idx){
+    chain=chain.then(function(){
+      if(importCancelled) return null;
+      if(files.length>1)
+        importMsg("جارٍ قراءة الملف "+ar(idx+1)+" من "+ar(files.length)+"…");
+      return extractFile(file);
+    }).then(function(t){
+      if(t && t.trim()) texts.push(t.trim());
+    }).catch(function(err){
+      if(err && err.cancelled){ importCancelled=true; return; }
+      failed.push(err && err.message && !/^https?:/.test(err.message)
+        ? err.message : (file.name||"ملف"));
+    });
   });
-  input.addEventListener("change",function(e){
-    var mode=input.dataset.importMode||"auto";
-    var files=Array.prototype.slice.call(e.target.files||[]);
-    e.target.value="";
-    if(!files.length || importBusy) return;
-    var oldDoc = files.filter(function(f){ return /\.doc$/i.test(f.name||""); });
-    if(oldDoc.length && files.length===1){
-      importMsg("هذا ملف وورد قديم بصيغة .doc وما أقدر أقرأه مباشرة — افتحيه في الوورد واحفظيه بصيغة .docx أو PDF، ثم أضيفيه من جديد وبيتوزع.");
+  chain.then(function(){
+    setImportBusy(false);
+    if(importCancelled){
+      importMsg("أوقفتِ القراءة — تقدرين تجربين من جديد بصورة أوضح أو ملف آخر.");
       return;
     }
-    importCancelled=false;
-    setImportBusy(true);
-    importMsg("جارٍ قراءة "+(files.length===1?"الملف":"الملفات")+"…");
-    var texts=[], chain=Promise.resolve(), failed=[];
-    files.forEach(function(file,idx){
-      chain=chain.then(function(){
-        if(importCancelled) return null;
-        if(files.length>1)
-          importMsg("جارٍ قراءة الملف "+ar(idx+1)+" من "+ar(files.length)+"…");
-        return extractFile(file);
-      }).then(function(t){
-        if(t && t.trim()) texts.push(t.trim());
-      }).catch(function(err){
-        if(err && err.cancelled){ importCancelled=true; return; }
-        failed.push(err && err.message && !/^https?:/.test(err.message)
-          ? err.message : (file.name||"ملف"));
-      });
-    });
-    chain.then(function(){
-      setImportBusy(false);
-      if(importCancelled){
-        importMsg("أوقفتِ القراءة — تقدرين تجربين من جديد بصورة أوضح أو ملف آخر.");
-        return;
-      }
-      if(!texts.length){
-        importMsg(failed.length
-          ? "تعذّرت القراءة: "+failed.join("، ")+". الصيغ المدعومة: صورة، PDF، وورد docx، أو ملف نصي. وتقدرين تلصقين النص مباشرة في خانته."
-          : "لم أجد نصًا في الملف — جرّبي صورة أوضح، أو الصقي النص مباشرة في خانته.");
-        return;
-      }
-      var text=texts.join("\n");
-      var box=$("importText-"+mode);
-      if(box) box.value=text;
-      distributeImported(text,mode);
-      if(failed.length) importMsg($("importStatus").textContent+"\nوتعذّرت قراءة: "+failed.join("، ")+".");
-    });
-  });
-});
-Array.prototype.forEach.call(document.querySelectorAll(".import-distribute"),function(btn){
-  btn.addEventListener("click",function(){
-    var mode=btn.dataset.importMode||"auto";
-    var box=$("importText-"+mode);
-    distributeImported(box?box.value:"",mode);
+    if(!texts.length){
+      importMsg(failed.length
+        ? "تعذّرت القراءة: "+failed.join("، ")+". الصيغ المدعومة: صورة، PDF، وورد docx، أو ملف نصي. وتقدرين تلصقين الأسئلة المنسوخة داخل قسمها."
+        : "لم أجد نصًا في الملف — جرّبي صورة أوضح، أو الصقي الأسئلة المنسوخة داخل قسمها.");
+      return;
+    }
+    distributeImported(texts.join("\n"),mode);
+    if(failed.length) importMsg($("importStatus").textContent+"\nوتعذّرت قراءة: "+failed.join("، ")+".");
   });
 });
 $("importUndo").addEventListener("click",function(){
@@ -4444,8 +4467,168 @@ $("clicheBand").addEventListener("input",function(e){ state.clicheColor=e.target
 $("clicheAccent").addEventListener("input",function(e){ state.clicheAccent=e.target.value; refreshClMinis(); renderPreview(); });
 $("clicheColorReset").addEventListener("click",function(){ state.clicheColor=null; state.clicheAccent=null; renderClicheControls(); renderPreview(); });
 $("clicheFields").addEventListener("input",function(e){
-  var k=e.target.dataset && e.target.dataset.clfield;
-  if(k){ state.cliche[k]=e.target.value; renderPreview(); }
+  var d=e.target.dataset||{};
+  if(d.clfield){ state.cliche[d.clfield]=e.target.value; renderPreview(); return; }
+  var cu=currentCustomCliche(); if(!cu) return;
+  if(d.clcustom==="name"){
+    cu.name=e.target.value;
+    var card=document.querySelector('[data-cl="'+cu.id+'"] .name');
+    if(card) card.textContent=cu.name||"نموذجي المضاف";
+    return;
+  }
+  if(d.clbox!==undefined && d.clboxfield){
+    var b=(cu.boxes||[])[+d.clbox]; if(!b) return;
+    if(d.clboxfield==="bold") b.bold=e.target.checked;
+    else if(d.clboxfield==="text"||d.clboxfield==="color") b[d.clboxfield]=e.target.value;
+    else{
+      b[d.clboxfield]=parseFloat(e.target.value);
+      var out=e.target.parentElement.querySelector("output");
+      if(out) out.textContent=(d.clboxfield==="size"?b.size:Math.round(b[d.clboxfield])+"%");
+    }
+    renderPreview(); updateCustomComposite(cu);
+  }
+});
+$("clicheFields").addEventListener("click",function(e){
+  var cu=currentCustomCliche(); if(!cu) return;
+  if(e.target.closest("[data-claddbox]")){
+    cu.boxes.push({text:"",x:50,y:50,size:19,bold:true,color:"#111111"});
+    renderClicheControls(); renderPreview();
+    var inp=document.getElementById("cl-box-"+(cu.boxes.length-1));
+    if(inp){ inp.focus(); inp.scrollIntoView({block:"center"}); }
+    setStatus("أُضيفت خانة بيانات جديدة في وسط النموذج — اكتبيها واسحبيها من المعاينة لمكانها.");
+  }else if(e.target.closest("[data-cldelbox]")){
+    cu.boxes.splice(+e.target.closest("[data-cldelbox]").dataset.cldelbox,1);
+    renderClicheControls(); renderPreview(); updateCustomComposite(cu);
+  }else if(e.target.closest("[data-clreplace]")){
+    $("clicheReplaceFile").click();
+  }else if(e.target.closest("[data-cldelmodel]")){
+    state.customCliches=state.customCliches.filter(function(x){return x.id!==cu.id;});
+    state.clicheModel="m1"; state.clicheOn=true;
+    renderClicheControls(); renderPreview();
+    setStatus("حُذف نموذجك المضاف، ورجعت الكليشة للنموذج الأول.");
+  }
+});
+/* دمج صورة النموذج المضاف مع خانات بياناتها في صورة واحدة للحفظ في الوورد،
+   لأن الوورد لا يثبّت الكتابة فوق الصورة في أماكنها مثل المعاينة */
+function updateCustomComposite(cu){
+  if(!cu||!cu.image) return;
+  clearTimeout(cu._compTimer);
+  cu._compTimer=setTimeout(function(){
+    var img=new Image();
+    img.onload=function(){
+      try{
+        var scale=Math.min(1,1600/img.naturalWidth);
+        var w=Math.max(1,Math.round(img.naturalWidth*scale)), hgt=Math.max(1,Math.round(img.naturalHeight*scale));
+        var cv=document.createElement("canvas"); cv.width=w; cv.height=hgt;
+        var ctx=cv.getContext("2d");
+        ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,w,hgt);
+        ctx.drawImage(img,0,0,w,hgt);
+        /* خانات المعاينة نسبتها من مساحة الصفحة داخل الحشوة (٧١٤×١٠٥١)،
+           والصورة تظهر كاملة داخلها، فتُحوَّل النسبة لمكانها على الصورة نفسها */
+        var CW=714,CH=1051,a=img.naturalWidth/img.naturalHeight;
+        var dw=Math.min(CW,CH*a), dh=Math.min(CH,CW/a), ox=(CW-dw)/2, oy=(CH-dh)/2;
+        ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.direction="rtl";
+        (cu.boxes||[]).forEach(function(b){
+          if(!String(b.text||"").trim()) return;
+          var fs=b.size*(w/dw);
+          ctx.font=(b.bold?"700 ":"400 ")+fs+"px Amiri, serif";
+          ctx.fillStyle=b.color||"#111111";
+          var px=((b.x/100*CW)-ox)/dw*w, py=((b.y/100*CH)-oy)/dh*hgt;
+          var lines=String(b.text).split("\n");
+          lines.forEach(function(line,i){
+            ctx.fillText(line,px,py+(i-(lines.length-1)/2)*fs*1.5);
+          });
+        });
+        cu.composite=cv.toDataURL("image/png");
+      }catch(err){ cu.composite=null; }
+    };
+    img.src=cu.image;
+  },250);
+}
+function readClicheFile(file,cb){
+  var name=(file.name||"").toLowerCase();
+  if(!(name.endsWith(".pdf")||file.type==="application/pdf")){
+    readImage(file,function(data){ cb(data); });
+    return;
+  }
+  setStatus("جارٍ قراءة ملف نموذج الكليشة…");
+  var bases=[
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/",
+    "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/",
+    "https://unpkg.com/pdfjs-dist@3.11.174/build/"
+  ];
+  loadLibAny(bases.map(function(b){ return b+"pdf.min.js"; })).then(function(src){
+    pdfjsLib.GlobalWorkerOptions.workerSrc=src.slice(0,src.length-"pdf.min.js".length)+"pdf.worker.min.js";
+    return file.arrayBuffer();
+  }).then(function(buf){
+    return pdfjsLib.getDocument({data:buf}).promise;
+  }).then(function(pdf){
+    return pdf.getPage(1);
+  }).then(function(page){
+    var vp=page.getViewport({scale:2.2});
+    var cv=document.createElement("canvas"); cv.width=vp.width; cv.height=vp.height;
+    return page.render({canvasContext:cv.getContext("2d"),viewport:vp}).promise.then(function(){
+      cb(cv.toDataURL("image/png"));
+    });
+  }).catch(function(){ cb(null); });
+}
+$("clicheFile").addEventListener("change",function(e){
+  var file=e.target.files&&e.target.files[0]; e.target.value="";
+  if(!file) return;
+  readClicheFile(file,function(data){
+    if(!data){ setStatus("ما قدرت أقرأ هذا الملف — جرّبي صورة النموذج من الاستديو."); return; }
+    var n=(state.customCliches||[]).length;
+    var cu={
+      id:"custom-"+Date.now(),
+      name:n?"نموذجي المضاف "+(n+1):"نموذجي المضاف",
+      image:data, composite:null,
+      boxes:[
+        {text:"المادة: ",x:72,y:12,size:19,bold:true,color:"#111111"},
+        {text:"الصف: ",x:28,y:12,size:19,bold:true,color:"#111111"},
+        {text:"اسم الطالبة: ",x:68,y:22,size:19,bold:true,color:"#111111"},
+        {text:"الدرجة الكلية: ",x:28,y:22,size:19,bold:true,color:"#111111"}
+      ]
+    };
+    state.customCliches.push(cu);
+    state.clicheModel=cu.id; state.clicheOn=true;
+    state.clicheColor=null; state.clicheAccent=null;
+    renderClicheControls(); renderPreview(); updateCustomComposite(cu);
+    setStatus("أُضيف نموذجك وصار مع نماذج الكليشة ومختارًا كصفحة أولى — عبّي بياناته من خاناته تحت، واسحبي كل خانة في المعاينة لمكانها فوق الفراغ.");
+  });
+});
+$("clicheReplaceFile").addEventListener("change",function(e){
+  var file=e.target.files&&e.target.files[0]; e.target.value="";
+  var cu=currentCustomCliche();
+  if(!file||!cu) return;
+  readClicheFile(file,function(data){
+    if(!data){ setStatus("ما قدرت أقرأ هذا الملف — جرّبي صورة النموذج من الاستديو."); return; }
+    cu.image=data; cu.composite=null;
+    renderClicheControls(); renderPreview(); updateCustomComposite(cu);
+    setStatus("استُبدلت صورة النموذج، وخانات بياناتك باقية فوقها — عدّلي أماكنها إن احتاجت.");
+  });
+});
+/* سحب خانة البيانات بيدها فوق صورة النموذج في المعاينة لمكانها الصحيح */
+document.addEventListener("pointerdown",function(e){
+  var el=e.target.closest&&e.target.closest(".clBox");
+  var cu=currentCustomCliche();
+  if(!el||!cu) return;
+  var b=(cu.boxes||[])[+el.dataset.clboxIdx]; if(!b) return;
+  var wrap=el.parentElement, rect=wrap.getBoundingClientRect();
+  e.preventDefault();
+  function move(ev){
+    b.x=Math.min(98,Math.max(2,(ev.clientX-rect.left)/rect.width*100));
+    b.y=Math.min(99,Math.max(1,(ev.clientY-rect.top)/rect.height*100));
+    el.style.left=b.x+"%"; el.style.top=b.y+"%";
+  }
+  function up(){
+    document.removeEventListener("pointermove",move);
+    document.removeEventListener("pointerup",up);
+    document.removeEventListener("pointercancel",up);
+    renderClicheControls(); renderPreview(); updateCustomComposite(cu);
+  }
+  document.addEventListener("pointermove",move);
+  document.addEventListener("pointerup",up);
+  document.addEventListener("pointercancel",up);
 });
 
 /* ---------------- init ---------------- */
@@ -4454,7 +4637,7 @@ renderHeaderControls();
 renderClicheControls();
 renderParts();
 renderPreview();
-setStatus("الصفحة A4 عمودية، وإذا عبّت الأسئلة الصفحة تنتقل التكملة لصفحة ثانية بنفس الحجم. فعّلي أقسام الأسئلة اللي تبينها، واكتبي الأسئلة أو الصقيها، ثم احفظي PDF أو وورد.");
+setStatus("أضيفي ملف الاختبار كاملًا، أو فعّلي قسمًا من أقسام الأسئلة.");
 </script>
 </body>
 </html>
